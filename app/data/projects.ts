@@ -78,7 +78,7 @@ export const projects: Project[] = [
     type: "Desktop Application",
     year: "2023",
     tags: ["Python", "Data Matrix", "Zebra Printer"],
-    thumbnail: "https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?auto=format&fit=crop&w=1200&q=80",
+    thumbnail: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
     summary: "Aplikasi desktop Python untuk generate dan print label Data Matrix ke printer Zebra — memenuhi requirement barcode customer dengan format konten yang presisi dan terstandarisasi.",
     description: "Aplikasi ini dibangun untuk memenuhi kebutuhan pelabelan produk sebagai supplier — bukan label generik, melainkan Data Matrix dengan struktur konten spesifik yang hanya bisa dibaca oleh aplikasi scanner milik customer. Setiap label memuat data krusial seperti tanggal produksi, kode part, dan informasi tracking yang dibutuhkan untuk penelusuran jika terjadi issue di lapangan. Dicetak langsung ke printer Zebra tanpa logo, sesuai standar label industri yang ditetapkan customer.",
     highlights: [
@@ -93,8 +93,11 @@ export const projects: Project[] = [
       "Analisis & statistik — summary cetak hari ini, statistik per project, analisa jam cetak aktif, dan deteksi part yang tidak aktif dalam periode tertentu.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
     ],
   },
   {
@@ -103,7 +106,7 @@ export const projects: Project[] = [
     type: "Desktop Application",
     year: "2024",
     tags: ["Python", "Camera", "Barcode"],
-    thumbnail: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+    thumbnail: "https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=800&q=80",
     summary: "Aplikasi manajemen tamu berbasis Python dengan kamera, barcode check-in otomatis, dan guard seal — menggantikan buku tamu manual dengan sistem yang lebih aman dan tertelusuri.",
     description: "Guest Log App dirancang untuk menggantikan proses pencatatan tamu manual yang rentan terhadap data tidak akurat dan celah keamanan. Setiap tamu yang masuk difoto langsung oleh kamera aplikasi, check-in dilakukan otomatis via scan barcode, dan kamera tamu wajib disegel oleh security sebelum proses check-in diizinkan. Seluruh data kunjungan — foto, identitas, keperluan, asal instansi, hingga durasi berada di area perusahaan — tersimpan di database dan bisa diakses kapan saja untuk keperluan audit dan keamanan.",
     highlights: [
@@ -116,8 +119,11 @@ export const projects: Project[] = [
       "Database terpusat — seluruh riwayat kunjungan tersimpan permanen, bisa dicari dan difilter untuk keperluan investigasi atau audit keamanan.",
     ],
     images: [
+      "https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1200&q=80",
     ],
   },
 ];

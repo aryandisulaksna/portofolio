@@ -14,7 +14,7 @@ export default function WhatsAppButton() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const phone = "6185111045536";
+  const phone = "628511045536";
   const message = encodeURIComponent("Halo Aryandi, saya tertarik untuk berdiskusi lebih lanjut.");
   const href = `https://wa.me/${phone}?text=${message}`;
 
