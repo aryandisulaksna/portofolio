@@ -390,7 +390,7 @@ export default function Home() {
           </div>
 
           <div className="px-4 py-12">
-            <div className="mx-auto max-w-[1180px] grid grid-cols-2 gap-8 md:grid-cols-4">
+            <div className="mx-auto max-w-[1180px] grid grid-cols-2 gap-8 md:grid-cols-3">
               <div className="col-span-2 md:col-span-1">
                 <div className="flex items-center gap-3">
                   <Image src="/logo.png" alt="Aryandi Sulaksana" width={36} height={36} className="size-9 rounded-xl object-cover" />
@@ -415,15 +415,6 @@ export default function Home() {
                   <a href="tel:+628511045536" className="hover:text-sun transition-colors">+62 851-1104-5536</a>
                   <a href="https://linkedin.com/in/aryandisulaksana" target="_blank" rel="noopener noreferrer" className="hover:text-sun transition-colors">LinkedIn</a>
                   <a href="https://wa.me/628511045536" target="_blank" rel="noopener noreferrer" className="hover:text-[#25D366] transition-colors">WhatsApp</a>
-                </div>
-              </div>
-              <div>
-                <p className="font-black text-sun text-sm">Pesan cepat</p>
-                <div className="mt-3 flex overflow-hidden rounded-xl bg-zinc-50/10 p-1">
-                  <input className="min-h-9 min-w-0 flex-1 bg-transparent px-3 text-sm text-zinc-50 placeholder:text-zinc-50/40 outline-none" placeholder="Email kamu" />
-                  <button className="grid size-9 place-items-center rounded-lg bg-sun text-forest hover:bg-zinc-50 transition-colors">
-                    <ArrowRight size={14} weight="bold" />
-                  </button>
                 </div>
               </div>
             </div>

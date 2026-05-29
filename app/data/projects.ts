@@ -94,10 +94,6 @@ export const projects: Project[] = [
     ],
     images: [
       "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
     ],
   },
   {
@@ -120,10 +116,6 @@ export const projects: Project[] = [
     ],
     images: [
       "https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1200&q=80",
     ],
   },
   {
@@ -131,8 +123,8 @@ export const projects: Project[] = [
     title: "VertexPRO",
     type: "Web Application",
     year: "2024",
-    tags: ["Python", "Flask", "Document Management"],
-    thumbnail: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80",
+    tags: ["Python", "Flask", "Procurement"],
+    thumbnail: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80",
     summary: "Sistem manajemen dokumen pengadaan internal — dari pembuatan Demand, Purchase Order, hingga Outsource Document — dalam satu platform terpusat yang menggantikan proses manual berbasis spreadsheet.",
     description: "VertexPRO lahir dari kebutuhan nyata di lapangan: proses pembuatan dokumen pengadaan yang selama ini dikerjakan manual lewat spreadsheet terpisah, rawan human error, dan sulit dilacak statusnya. Dibangun dengan Python Flask, aplikasi ini menyatukan seluruh alur dokumen — mulai dari Demand yang bisa langsung di-assign menjadi PO, pembuatan Outsource Document, hingga laporan dan analisa pengadaan — dalam satu sistem yang terstruktur, terdokumentasi, dan bisa diakses oleh semua pihak yang berkepentingan sesuai hak aksesnya. Hasilnya: proses pengadaan yang lebih cepat, transparan, dan mudah diaudit.",
     highlights: [
@@ -146,10 +138,6 @@ export const projects: Project[] = [
       "Riwayat perubahan dokumen — setiap revisi tercatat lengkap dengan siapa yang mengubah, kapan, dan apa yang diubah.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80",
     ],
   },
@@ -159,7 +147,7 @@ export const projects: Project[] = [
     type: "Web Application (PWA)",
     year: "2025",
     tags: ["Next.js", "TypeScript", "PWA", "QR Code"],
-    thumbnail: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80",
     summary: "Sistem inspeksi dan maintenance equipment berbasis template dengan QR code, multi-level approval, dan dukungan offline — dirancang agar teknisi di lapangan bisa bekerja tanpa hambatan koneksi.",
     description: "VertexEQ mengubah cara tim maintenance dan engineering mengelola inspeksi peralatan. Alih-alih mengisi form kertas atau spreadsheet yang rawan hilang dan sulit dilacak, teknisi cukup scan QR code pada perangkat, pilih template inspeksi yang sesuai, dan isi konten yang diperlukan — sistem akan otomatis menyesuaikan format dokumen berdasarkan template yang dipilih. Dibangun sebagai PWA dengan Next.js dan TypeScript, aplikasi ini mendukung mode offline penuh dengan sync queue, sehingga inspeksi tetap bisa dilakukan meski di area tanpa sinyal sekalipun. Sistem multi-level approval memastikan setiap dokumen inspeksi melewati proses verifikasi yang ketat sebelum dianggap selesai, dan audit trail yang sangat detail memudahkan investigasi jika ditemukan issue pada perangkat.",
     highlights: [
@@ -173,10 +161,6 @@ export const projects: Project[] = [
       "Dashboard maintenance — ringkasan status inspeksi, perangkat yang overdue, tren issue per area, dan performa tim maintenance dalam satu tampilan.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80",
     ],
   },
@@ -186,7 +170,7 @@ export const projects: Project[] = [
     type: "Web Application (PWA)",
     year: "2025",
     tags: ["Next.js", "TypeScript", "Framer Motion", "PWA"],
-    thumbnail: "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=80",
     summary: "Sistem warehouse management dua arah — WRS untuk alur receiving hingga penyimpanan, DLS untuk hasil produksi hingga pengiriman — dengan label QR unik, serial number harian, dan traceability penuh per label.",
     description: "VertexLOG adalah sistem warehouse management yang dirancang untuk menjawab tantangan nyata di lingkungan manufaktur: bagaimana melacak setiap unit barang dari saat diterima di gudang hingga keluar sebagai produk jadi yang siap dikirim, dengan akurasi dan kecepatan yang tidak bisa dicapai oleh sistem manual. Sistem ini terbagi menjadi dua aplikasi yang saling terintegrasi — WRS (Warehouse Receiving System) yang menangani alur inbound dari receiving hingga penyimpanan di warehouse, dan DLS (Delivery & Logistics System) yang menangani alur outbound dari hasil produksi hingga pengiriman ke customer. Setiap unit memiliki label QR yang unik dan tidak pernah sama satu sama lain, dengan serial number yang otomatis reset setiap hari. Dibangun dengan Next.js, TypeScript, dan Framer Motion, dengan dukungan offline mode dan sync queue untuk memastikan operasional gudang tidak terganggu meski koneksi tidak stabil.",
     highlights: [
@@ -200,10 +184,6 @@ export const projects: Project[] = [
       "Dashboard warehouse real-time — stok terkini, pergerakan barang hari ini, status pengiriman, dan alert untuk item yang perlu perhatian.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80",
     ],
   },
@@ -213,7 +193,7 @@ export const projects: Project[] = [
     type: "Web Application",
     year: "2025",
     tags: ["Next.js", "TypeScript", "RBAC", "Quality Control"],
-    thumbnail: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80",
     summary: "Sistem quality control dua modul — Incoming QC dan GP12 — dengan pendekatan form inspection per area, RBAC ketat, dashboard analitik mendalam, dan audit trail lengkap untuk standar kualitas yang tidak bisa dikompromikan.",
     description: "VertexQC dibangun untuk menjawab kebutuhan quality control di lingkungan manufaktur yang menuntut presisi dan akuntabilitas tinggi. Sistem ini hadir dalam dua modul yang saling melengkapi: Incoming QC untuk inspeksi material dan komponen yang masuk dari supplier, dan GP12 untuk inspeksi proses produksi di setiap area. Pendekatan berbasis form inspection memungkinkan inspektor mengisi data langsung di titik inspeksi menggunakan perangkat apapun, sementara sistem RBAC yang ketat memastikan setiap user hanya bisa mengakses dan memodifikasi data sesuai peran dan area tanggung jawabnya. Dashboard analitik yang komprehensif memberikan gambaran lengkap tentang tren kualitas, tingkat defect per supplier atau area, dan performa inspeksi — semua dalam tampilan yang dirancang khusus sesuai kebutuhan tim QC di lapangan. Dengan audit trail yang mencatat setiap transaksi, tidak ada satu pun aktivitas yang luput dari pencatatan.",
     highlights: [
@@ -227,11 +207,7 @@ export const projects: Project[] = [
       "Cetak laporan — laporan inspeksi bisa dicetak langsung dari sistem dalam format yang sesuai standar, siap untuk dokumentasi fisik atau submission.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1200&q=80",
     ],
   },
 ];
