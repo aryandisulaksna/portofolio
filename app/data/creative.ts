@@ -18,7 +18,7 @@ export const creativeWorks: CreativeWork[] = [
     category: "Event",
     year: "2023",
     tags: ["Event Organizer", "Photography", "Design"],
-    thumbnail: "/illustrations/creative/family-gathering.svg",
+    thumbnail: "/illustrations/creative/family-gathering.jpg",
     summary: "Menjadi PIC family gathering tahunan perusahaan — dari konsep, Key Visual, desain materi, koordinasi EO, hingga dokumentasi hari H.",
     description: "Menjadi PIC family gathering tahunan perusahaan dengan cakupan tugas yang cukup luas. Mulai dari menentukan konsep dan tema acara, membuat Key Visual sebagai acuan desain seluruh materi, berkoordinasi dengan EO untuk eksekusi di lapangan, hingga menangani dokumentasi foto dan video di hari pelaksanaan. Acara dihadiri lebih dari 200 peserta.",
     highlights: [
@@ -30,7 +30,7 @@ export const creativeWorks: CreativeWork[] = [
       "200+ peserta hadir, acara berjalan lancar.",
     ],
     images: [
-      "/illustrations/creative/family-gathering.svg",
+      "/illustrations/creative/family-gathering.jpg",
     ],
   },
   {
@@ -39,7 +39,7 @@ export const creativeWorks: CreativeWork[] = [
     category: "Event",
     year: "2024",
     tags: ["Event", "Photography", "Videography"],
-    thumbnail: "/illustrations/creative/teambuilding.svg",
+    thumbnail: "/illustrations/creative/teambuilding.jpg",
     summary: "Menjadi PIC program teambuilding perusahaan — konsep kegiatan, desain materi, koordinasi EO, dan dokumentasi foto serta video.",
     description: "Menjadi PIC program teambuilding perusahaan dengan tanggung jawab yang serupa dengan family gathering. Mencakup penentuan konsep kegiatan, pembuatan materi desain, koordinasi dengan EO untuk pelaksanaan di lapangan, serta dokumentasi foto dan video untuk keperluan laporan ke manajemen.",
     highlights: [
@@ -51,7 +51,7 @@ export const creativeWorks: CreativeWork[] = [
       "Video highlight untuk laporan ke manajemen.",
     ],
     images: [
-      "/illustrations/creative/teambuilding.svg",
+      "/illustrations/creative/teambuilding.jpg",
     ],
   },
   {
@@ -60,7 +60,7 @@ export const creativeWorks: CreativeWork[] = [
     category: "Design",
     year: "2022–Now",
     tags: ["Canva", "Photoshop", "Affinity"],
-    thumbnail: "/illustrations/creative/poster-design.svg",
+    thumbnail: "/illustrations/creative/poster-design.jpg",
     summary: "Menangani kebutuhan desain grafis perusahaan secara rutin — poster hari libur nasional, kalender meja, cover PP, hingga banner acara internal.",
     description: "Menangani kebutuhan desain grafis perusahaan secara rutin. Tahun ini mencakup pembuatan poster untuk seluruh hari libur nasional, desain kalender meja tahunan, cover profile picture untuk akun resmi perusahaan, serta banner untuk berbagai acara internal seperti buka bersama dan event lainnya. Menggunakan Canva untuk kebutuhan yang lebih cepat, dan Photoshop atau Affinity untuk output yang lebih detail.",
     highlights: [
@@ -71,7 +71,7 @@ export const creativeWorks: CreativeWork[] = [
       "Tools: Canva untuk kebutuhan cepat, Photoshop & Affinity untuk yang lebih detail.",
     ],
     images: [
-      "/illustrations/creative/poster-design.svg",
+      "/illustrations/creative/poster-design.jpg",
     ],
   },
   {
@@ -80,7 +80,7 @@ export const creativeWorks: CreativeWork[] = [
     category: "Photography",
     year: "2022–Now",
     tags: ["Photography", "Lightroom", "Videography"],
-    thumbnail: "/illustrations/creative/event-documentation.svg",
+    thumbnail: "/illustrations/creative/event-documentation.jpg",
     summary: "Dokumentasi foto dan video untuk berbagai event perusahaan — dari rapat besar, kunjungan tamu, hingga momen operasional harian.",
     description: "Menangani dokumentasi visual berbagai kegiatan perusahaan secara rutin. Mulai dari kunjungan tamu penting, event internal, foto produk untuk keperluan presentasi ke customer, hingga dokumentasi proses produksi. Hasil foto diedit dan siap digunakan untuk laporan, presentasi, maupun arsip perusahaan.",
     highlights: [
@@ -91,7 +91,7 @@ export const creativeWorks: CreativeWork[] = [
       "Arsip foto terorganisir dan mudah diakses kembali.",
     ],
     images: [
-      "/illustrations/creative/event-documentation.svg",
+      "/illustrations/creative/event-documentation.jpg",
     ],
   },
 ];

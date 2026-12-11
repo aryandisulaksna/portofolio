@@ -151,7 +151,7 @@ export default function Home() {
                 className="hidden lg:block relative">
                 <div className="absolute -inset-6 rounded-full bg-sun/20 blur-3xl" aria-hidden="true" />
                 <div className="relative overflow-hidden rounded-3xl shadow-[0_24px_60px_oklch(18%_0.025_145_/_0.2)]">
-                  <Image src="/illustrations/site/hero-engineer.svg"
+                  <Image src="/illustrations/site/hero-engineer.jpg"
                     alt="Aryandi Sulaksana — IT Engineer" width={1200} height={1200} priority
                     className="aspect-[4/5] w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/40 via-transparent to-transparent" />
@@ -205,7 +205,7 @@ export default function Home() {
             <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-center">
               <Reveal>
                 <div className="overflow-hidden rounded-2xl shadow-[0_16px_50px_oklch(12%_0.05_145_/_0.4)]">
-                  <Image src="/illustrations/site/profile-discussion.svg"
+                  <Image src="/illustrations/site/profile-discussion.jpg"
                     alt="Aryandi dalam diskusi teknis" width={1000} height={1000}
                     className="aspect-square w-full object-cover" />
                 </div>
