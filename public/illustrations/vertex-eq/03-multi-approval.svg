@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+
+  <!-- Decorative ambient blobs -->
+  <circle cx="690" cy="90" r="140" fill="#6ee7b7" opacity="0.14"/>
+  <circle cx="100" cy="520" r="160" fill="#6ee7b7" opacity="0.10"/>
+
+  <!-- Top header bar -->
+  <g transform="translate(48, 36)">
+    <rect x="0" y="0" width="130" height="28" rx="14" fill="rgba(255,255,255,0.14)"/>
+    <circle cx="16" cy="14" r="5" fill="#6ee7b7"/>
+    <text x="28" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.06em">APPROVAL CHAIN</text>
+  </g>
+  <text x="48" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Multi-Level Approval</text>
+  <text x="48" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="rgba(255,255,255,0.75)">Verifikasi berjenjang dari Teknisi, Supervisor hingga Engineering Manager</text>
+
+  <!-- Main Illustration Canvas -->
+  <g transform="translate(48, 150)">
+    <g transform="translate(0, 0)" filter="url(#shadow)">
+    <rect width="704" height="400" rx="18" fill="#ffffff"/>
+    
+          <text x="28" y="48" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#0f172a">Rantai Persetujuan Dokumen #INSP-409</text>
+          <rect x="28" y="84" width="648" height="76" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+          <text x="52" y="118" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#065f46">Level 1: Teknisi Lapangan (Selesai)</text>
+          <text x="52" y="140" font-family="system-ui, sans-serif" font-size="12" fill="#047857">Diisi oleh: Roni • 08:45 WIB</text>
+          <g transform="translate(540, 108)">
+    <rect width="112" height="24" rx="12" fill="#10b981"/>
+    <text x="56" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Submitted</text>
+  </g>
+
+          <rect x="28" y="180" width="648" height="76" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+          <text x="52" y="214" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#065f46">Level 2: Maintenance Supervisor (Approved)</text>
+          <text x="52" y="236" font-family="system-ui, sans-serif" font-size="12" fill="#047857">Disetujui oleh: Bpk. Agus • 09:12 WIB</text>
+          <g transform="translate(540, 204)">
+    <rect width="112" height="24" rx="12" fill="#10b981"/>
+    <text x="56" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Approved</text>
+  </g>
+
+          <rect x="28" y="276" width="648" height="76" rx="12" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+          <text x="52" y="310" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#854d0e">Level 3: Engineering Manager (Menunggu)</text>
+          <text x="52" y="332" font-family="system-ui, sans-serif" font-size="12" fill="#a16207">Notifikasi terkirim ke perangkat manager</text>
+          <g transform="translate(540, 300)">
+    <rect width="112" height="24" rx="12" fill="#f59e0b"/>
+    <text x="56" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Pending</text>
+  </g>
+        
+  </g>
+  </g>
+</svg>

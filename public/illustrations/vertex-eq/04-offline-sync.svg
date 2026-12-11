@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+
+  <!-- Decorative ambient blobs -->
+  <circle cx="690" cy="90" r="140" fill="#6ee7b7" opacity="0.14"/>
+  <circle cx="100" cy="520" r="160" fill="#6ee7b7" opacity="0.10"/>
+
+  <!-- Top header bar -->
+  <g transform="translate(48, 36)">
+    <rect x="0" y="0" width="130" height="28" rx="14" fill="rgba(255,255,255,0.14)"/>
+    <circle cx="16" cy="14" r="5" fill="#6ee7b7"/>
+    <text x="28" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.06em">OFFLINE PWA</text>
+  </g>
+  <text x="48" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Offline Mode &amp; Sync Queue</text>
+  <text x="48" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="rgba(255,255,255,0.75)">Inspeksi tetap berjalan di area tanpa sinyal, otomatis sinkron saat online</text>
+
+  <!-- Main Illustration Canvas -->
+  <g transform="translate(48, 150)">
+    <g transform="translate(0, 0)" filter="url(#shadow)">
+    <rect width="704" height="400" rx="18" fill="#ffffff"/>
+    
+          <rect x="28" y="28" width="648" height="140" rx="12" fill="#064e3b" stroke="#047857" stroke-width="1.5"/>
+          <text x="52" y="68" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#ffffff">Mode Offline Aktif</text>
+          <text x="52" y="96" font-family="system-ui, sans-serif" font-size="13" fill="#a7f3d0">Data inspeksi disimpan aman di IndexedDB perangkat.</text>
+          <g transform="translate(52, 116)">
+    <rect width="170" height="24" rx="12" fill="#6ee7b7"/>
+    <text x="85" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#064e3b">3 Inspeksi di Antrian</text>
+  </g>
+
+          <rect x="28" y="190" width="648" height="180" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="52" y="224" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Sync Queue Status</text>
+          <text x="52" y="260" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">• INSP-410 (Boiler B2) — Menunggu Koneksi</text>
+          <text x="52" y="292" font-family="system-ui, sans-serif" font-size="13" fill="#0f172a">• INSP-411 (Kompresor 1) — Menunggu Koneksi</text>
+          <text x="52" y="324" font-family="system-ui, sans-serif" font-size="13" fill="#16a34a">• INSP-409 (Chiller 04) — Tersinkronisasi</text>
+        
+  </g>
+  </g>
+</svg>

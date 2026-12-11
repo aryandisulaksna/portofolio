@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+
+  <!-- Decorative ambient blobs -->
+  <circle cx="690" cy="90" r="140" fill="#a5b4fc" opacity="0.14"/>
+  <circle cx="100" cy="520" r="160" fill="#a5b4fc" opacity="0.10"/>
+
+  <!-- Top header bar -->
+  <g transform="translate(48, 36)">
+    <rect x="0" y="0" width="130" height="28" rx="14" fill="rgba(255,255,255,0.14)"/>
+    <circle cx="16" cy="14" r="5" fill="#a5b4fc"/>
+    <text x="28" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.06em">GUEST LOG APP</text>
+  </g>
+  <text x="48" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Camera Photo Check-In</text>
+  <text x="48" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="rgba(255,255,255,0.75)">Foto tamu otomatis saat kedatangan tersimpan langsung ke database</text>
+
+  <!-- Main Illustration Canvas -->
+  <g transform="translate(48, 150)">
+    <g transform="translate(0, 0)" filter="url(#shadow)">
+    <rect width="704" height="400" rx="18" fill="#ffffff"/>
+    
+          <rect x="28" y="28" width="300" height="344" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+          <rect x="48" y="48" width="260" height="220" rx="12" fill="#1e293b"/>
+          <circle cx="178" cy="140" r="42" fill="#475569"/>
+          <path d="M128 230 c0-28 22-44 50-44 s50 16 50 44" fill="#475569"/>
+          <rect x="64" y="64" width="24" height="24" fill="none" stroke="#a5b4fc" stroke-width="3"/>
+          <rect x="268" y="64" width="24" height="24" fill="none" stroke="#a5b4fc" stroke-width="3"/>
+          <rect x="68" y="294" width="220" height="44" rx="10" fill="#4f46e5"/>
+          <text x="178" y="321" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Ambil Foto Tamu</text>
+
+          <rect x="348" y="28" width="328" height="344" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="368" y="60" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Data Kunjungan</text>
+          <text x="368" y="100" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#64748b">NAMA TAMU</text>
+          <text x="368" y="120" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Hendrik Gunawan</text>
+          <text x="368" y="156" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#64748b">INSTANSI</text>
+          <text x="368" y="176" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">PT Logistik Nusantara</text>
+          <text x="368" y="212" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#64748b">BERTEMU DENGAN</text>
+          <text x="368" y="232" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Bapak Anton (Procurement)</text>
+          <g transform="translate(368, 270)">
+    <rect width="140" height="24" rx="12" fill="#dcfce7"/>
+    <text x="70" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#166534">Foto Tersimpan</text>
+  </g>
+        
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+
+  <!-- Decorative ambient blobs -->
+  <circle cx="690" cy="90" r="140" fill="#f59e0b" opacity="0.14"/>
+  <circle cx="100" cy="520" r="160" fill="#f59e0b" opacity="0.10"/>
+
+  <!-- Top header bar -->
+  <g transform="translate(48, 36)">
+    <rect x="0" y="0" width="130" height="28" rx="14" fill="rgba(255,255,255,0.14)"/>
+    <circle cx="16" cy="14" r="5" fill="#f59e0b"/>
+    <text x="28" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.06em">ZEBRA PRINTER</text>
+  </g>
+  <text x="48" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Direct Zebra Thermal Print</text>
+  <text x="48" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="rgba(255,255,255,0.75)">Cetak langsung ke printer Zebra ZPL tanpa driver tambahan yang rumit</text>
+
+  <!-- Main Illustration Canvas -->
+  <g transform="translate(48, 150)">
+    <g transform="translate(0, 0)" filter="url(#shadow)">
+    <rect width="704" height="400" rx="18" fill="#ffffff"/>
+    
+          <rect x="48" y="48" width="608" height="304" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+          <rect x="232" y="90" width="240" height="140" rx="16" fill="#18181b"/>
+          <rect x="262" y="114" width="180" height="24" rx="4" fill="#3f3f46"/>
+          <circle cx="428" cy="166" r="8" fill="#22c55e"/>
+          <text x="352" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#ffffff">ZEBRA ZT411</text>
+          <rect x="282" y="210" width="140" height="90" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="322" y="226" width="60" height="60" fill="#18181b"/>
+          <rect x="332" y="236" width="18" height="18" fill="#ffffff"/>
+          <rect x="354" y="258" width="18" height="18" fill="#ffffff"/>
+          <g transform="translate(272, 314)">
+    <rect width="160" height="24" rx="12" fill="#dcfce7"/>
+    <text x="80" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#166534">Connected • USB/LAN</text>
+  </g>
+        
+  </g>
+  </g>
+</svg>

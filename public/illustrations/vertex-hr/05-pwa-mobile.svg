@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f2e22"/>
+      <stop offset="100%" stop-color="#164232"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+
+  <!-- Decorative ambient blobs -->
+  <circle cx="690" cy="90" r="140" fill="#facc15" opacity="0.14"/>
+  <circle cx="100" cy="520" r="160" fill="#facc15" opacity="0.10"/>
+
+  <!-- Top header bar -->
+  <g transform="translate(48, 36)">
+    <rect x="0" y="0" width="130" height="28" rx="14" fill="rgba(255,255,255,0.14)"/>
+    <circle cx="16" cy="14" r="5" fill="#facc15"/>
+    <text x="28" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.06em">PWA MOBILE</text>
+  </g>
+  <text x="48" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Self-Service Mobile PWA</text>
+  <text x="48" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="rgba(255,255,255,0.75)">Install langsung di Android &amp; iOS tanpa perlu App Store</text>
+
+  <!-- Main Illustration Canvas -->
+  <g transform="translate(48, 150)">
+    <g transform="translate(180, 0)" filter="url(#shadow)">
+          <rect x="0" y="0" width="344" height="400" rx="34" fill="#0f172a"/>
+          <rect x="14" y="14" width="316" height="372" rx="24" fill="#f8fafc"/>
+          <rect x="122" y="22" width="100" height="16" rx="8" fill="#0f172a"/>
+          <rect x="30" y="54" width="284" height="90" rx="16" fill="#0f2e22"/>
+          <text x="48" y="84" font-family="system-ui, sans-serif" font-size="12" fill="rgba(255,255,255,0.75)">Selamat Datang,</text>
+          <text x="48" y="108" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#ffffff">Andi Rahmat</text>
+          <text x="48" y="128" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#facc15">PWA Installed • Offline Ready</text>
+
+          <rect x="30" y="160" width="134" height="90" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="46" y="192" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Slip Gaji</text>
+          <text x="46" y="214" font-family="system-ui, sans-serif" font-size="11" fill="#16a34a">Mei Tersedia</text>
+
+          <rect x="180" y="160" width="134" height="90" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="196" y="192" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Saldo Cuti</text>
+          <text x="196" y="214" font-family="system-ui, sans-serif" font-size="11" fill="#0f2e22">9 Hari</text>
+
+          <rect x="30" y="266" width="284" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="48" y="294" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#0f172a">Pengumuman Perusahaan</text>
+          <text x="48" y="318" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Libur Nasional: 1 Juni 2026</text>
+          <text x="48" y="338" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Update Kebijakan Payroll Q2</text>
+        </g>
+  </g>
+</svg>

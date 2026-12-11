@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b0764"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+
+  <!-- Decorative ambient blobs -->
+  <circle cx="690" cy="90" r="140" fill="#e9d5ff" opacity="0.14"/>
+  <circle cx="100" cy="520" r="160" fill="#e9d5ff" opacity="0.10"/>
+
+  <!-- Top header bar -->
+  <g transform="translate(48, 36)">
+    <rect x="0" y="0" width="130" height="28" rx="14" fill="rgba(255,255,255,0.14)"/>
+    <circle cx="16" cy="14" r="5" fill="#e9d5ff"/>
+    <text x="28" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.06em">VERTEXQC • INCOMING</text>
+  </g>
+  <text x="48" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Incoming QC Inspection</text>
+  <text x="48" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="rgba(255,255,255,0.75)">Inspeksi material &amp; komponen masuk dari supplier sebelum masuk produksi</text>
+
+  <!-- Main Illustration Canvas -->
+  <g transform="translate(48, 150)">
+    <g transform="translate(0, 0)" filter="url(#shadow)">
+    <rect width="704" height="400" rx="18" fill="#ffffff"/>
+    
+          <text x="28" y="48" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#0f172a">Form Incoming QC #IQC-2026-310</text>
+          <rect x="28" y="76" width="648" height="74" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="48" y="108" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Supplier: PT Baja Presisi • Lot: LOT-8821</text>
+          <text x="48" y="128" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Sample Size: 50 pcs • AQL 1.0</text>
+
+          <rect x="28" y="168" width="648" height="64" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="48" y="206" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Dimensi &amp; Ketebalan (mm)</text>
+          <g transform="translate(540, 188)">
+    <rect width="110" height="24" rx="12" fill="#dcfce7"/>
+    <text x="55" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#166534">PASS</text>
+  </g>
+
+          <rect x="28" y="246" width="648" height="64" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="48" y="284" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Visual Surface &amp; Coating</text>
+          <g transform="translate(540, 266)">
+    <rect width="110" height="24" rx="12" fill="#dcfce7"/>
+    <text x="55" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#166534">PASS</text>
+  </g>
+
+          <rect x="28" y="328" width="648" height="44" rx="10" fill="#581c87"/>
+          <text x="352" y="355" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Approve Lot Material (OK)</text>
+        
+  </g>
+  </g>
+</svg>

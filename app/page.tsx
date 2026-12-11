@@ -11,10 +11,11 @@ import CardCarousel from "./components/CardCarousel";
 import WhatsAppButton from "./components/WhatsAppButton";
 import ContactForm from "./components/ContactForm";
 import { projects } from "./data/projects";
+import { creativeWorks } from "./data/creative";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
-const navItems = ["Profil", "Keahlian", "Portofolio", "Pengalaman", "Kontak"];
+const navItems = ["Profil", "Keahlian", "Portofolio", "Creative", "Pengalaman", "Kontak"];
 
 const marqueeItems = [
   "IT Engineer", "Network Infrastructure", "Web Development", "SaaS",
@@ -150,7 +151,7 @@ export default function Home() {
                 className="hidden lg:block relative">
                 <div className="absolute -inset-6 rounded-full bg-sun/20 blur-3xl" aria-hidden="true" />
                 <div className="relative overflow-hidden rounded-3xl shadow-[0_24px_60px_oklch(18%_0.025_145_/_0.2)]">
-                  <Image src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
+                  <Image src="/illustrations/site/hero-engineer.svg"
                     alt="Aryandi Sulaksana — IT Engineer" width={1200} height={1200} priority
                     className="aspect-[4/5] w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/40 via-transparent to-transparent" />
@@ -204,7 +205,7 @@ export default function Home() {
             <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-center">
               <Reveal>
                 <div className="overflow-hidden rounded-2xl shadow-[0_16px_50px_oklch(12%_0.05_145_/_0.4)]">
-                  <Image src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80"
+                  <Image src="/illustrations/site/profile-discussion.svg"
                     alt="Aryandi dalam diskusi teknis" width={1000} height={1000}
                     className="aspect-square w-full object-cover" />
                 </div>
@@ -296,8 +297,68 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Experience ───────────────────────────────────────────────────── */}
-        <section id="pengalaman" className="px-4 py-16 md:py-24">
+        {/* ── Creative Work ────────────────────────────────────────────────── */}
+        <section id="creative" className="px-4 py-16 md:py-24">
+          <div className="mx-auto max-w-[1180px]">
+            <Reveal className="mb-10">
+              <div className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-sun-light px-4 py-1.5 w-fit">
+                <Sparkle size={12} weight="fill" className="text-forest" aria-hidden="true" />
+                <p className="font-mono text-xs font-black uppercase tracking-widest text-forest">Creative Work</p>
+              </div>
+              <h2 className="mt-4 text-2xl font-black leading-tight text-zinc-950 sm:text-3xl md:text-4xl">
+                Di luar IT, saya juga <span className="text-sun">berkreasi</span>
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-500">
+                Event organizer, desain grafis, fotografi, dan videografi — sisi kreatif yang melengkapi kemampuan teknis.
+                <span className="ml-1 text-zinc-400">* Identitas klien disamarkan untuk menjaga kerahasiaan.</span>
+              </p>
+            </Reveal>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {creativeWorks.map((work, i) => {
+                const categoryColor: Record<string, string> = {
+                  Event: "bg-blue-50 text-blue-700",
+                  Design: "bg-purple-50 text-purple-700",
+                  Photography: "bg-amber-50 text-amber-700",
+                  Video: "bg-red-50 text-red-700",
+                  Branding: "bg-pink-50 text-pink-700",
+                };
+                return (
+                  <Reveal key={work.slug} delay={i * 0.05}>
+                    <MotionA href={`/creative/${work.slug}`} whileHover={{ y: -4 }}
+                      className="group block overflow-hidden rounded-2xl border border-zinc-950/6 bg-white shadow-sm hover:shadow-md transition-shadow">
+                      <div className="relative overflow-hidden aspect-[4/3]">
+                        <img
+                          src={work.thumbnail}
+                          alt={work.title}
+                          className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      </div>
+                      <div className="p-4">
+                        <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-black ${categoryColor[work.category] ?? "bg-zinc-100 text-zinc-700"}`}>
+                          {work.category}
+                        </span>
+                        <div className="mt-2 flex items-end justify-between gap-2">
+                          <div>
+                            <h3 className="text-sm font-black leading-tight text-zinc-950">{work.title}</h3>
+                            <p className="mt-0.5 text-[11px] text-zinc-400">{work.year}</p>
+                          </div>
+                          <MotionDiv whileHover={{ rotate: 45 }}
+                            className="grid size-8 shrink-0 place-items-center rounded-lg bg-forest text-sun group-hover:bg-zinc-900 transition-colors">
+                            <ArrowUpRight size={14} weight="bold" />
+                          </MotionDiv>
+                        </div>
+                      </div>
+                    </MotionA>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Experience ───────────────────────────────────────────────────── */}        <section id="pengalaman" className="px-4 py-16 md:py-24">
           <div className="mx-auto max-w-[980px]">
             <Reveal className="text-center">
               <div className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-sun-light px-4 py-1.5 w-fit mx-auto">

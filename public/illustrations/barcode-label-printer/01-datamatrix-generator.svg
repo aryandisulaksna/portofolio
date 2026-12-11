@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+
+  <!-- Decorative ambient blobs -->
+  <circle cx="690" cy="90" r="140" fill="#f59e0b" opacity="0.14"/>
+  <circle cx="100" cy="520" r="160" fill="#f59e0b" opacity="0.10"/>
+
+  <!-- Top header bar -->
+  <g transform="translate(48, 36)">
+    <rect x="0" y="0" width="130" height="28" rx="14" fill="rgba(255,255,255,0.14)"/>
+    <circle cx="16" cy="14" r="5" fill="#f59e0b"/>
+    <text x="28" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.06em">QR LABEL PRINTER</text>
+  </g>
+  <text x="48" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Data Matrix Label Generator</text>
+  <text x="48" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="rgba(255,255,255,0.75)">Format konten presisi sesuai standar scanner customer</text>
+
+  <!-- Main Illustration Canvas -->
+  <g transform="translate(48, 150)">
+    <g transform="translate(0, 0)" filter="url(#shadow)">
+    <rect width="704" height="400" rx="18" fill="#ffffff"/>
+    
+          <rect x="28" y="28" width="320" height="344" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="48" y="60" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Parameter Label</text>
+          <text x="48" y="96" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#64748b">PART NUMBER</text>
+          <rect x="48" y="106" width="280" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="60" y="129" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">PN-88420-IND</text>
+          <text x="48" y="170" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#64748b">TANGGAL PRODUKSI</text>
+          <rect x="48" y="180" width="280" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="60" y="203" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2026-05-29</text>
+          <text x="48" y="244" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#64748b">SERIAL NUMBER</text>
+          <rect x="48" y="254" width="280" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="60" y="277" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a">SN-260529-00412</text>
+          <rect x="48" y="312" width="280" height="40" rx="10" fill="#18181b"/>
+          <text x="188" y="337" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#f59e0b">Print ke Zebra Printer</text>
+
+          <rect x="368" y="28" width="308" height="344" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="522" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Preview Output Label</text>
+          <rect x="422" y="90" width="200" height="200" rx="12" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
+          <!-- DataMatrix pattern -->
+          <rect x="462" y="116" width="120" height="120" fill="#18181b"/>
+          <rect x="474" y="128" width="24" height="24" fill="#ffffff"/>
+          <rect x="510" y="128" width="24" height="24" fill="#ffffff"/>
+          <rect x="546" y="128" width="24" height="24" fill="#ffffff"/>
+          <rect x="474" y="164" width="24" height="24" fill="#ffffff"/>
+          <rect x="522" y="164" width="24" height="24" fill="#ffffff"/>
+          <rect x="498" y="200" width="24" height="24" fill="#ffffff"/>
+          <rect x="546" y="200" width="24" height="24" fill="#ffffff"/>
+          <text x="522" y="264" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#18181b">PN-88420-IND</text>
+          <text x="522" y="280" text-anchor="middle" font-family="monospace" font-size="10" fill="#64748b">SN-260529-00412</text>
+          <g transform="translate(452, 316)">
+    <rect width="140" height="24" rx="12" fill="#fef3c7"/>
+    <text x="70" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#92400e">No Logo • Industri</text>
+  </g>
+        
+  </g>
+  </g>
+</svg>

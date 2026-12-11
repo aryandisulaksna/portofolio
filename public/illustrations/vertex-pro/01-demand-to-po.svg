@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+
+  <!-- Decorative ambient blobs -->
+  <circle cx="690" cy="90" r="140" fill="#fde047" opacity="0.14"/>
+  <circle cx="100" cy="520" r="160" fill="#fde047" opacity="0.10"/>
+
+  <!-- Top header bar -->
+  <g transform="translate(48, 36)">
+    <rect x="0" y="0" width="130" height="28" rx="14" fill="rgba(255,255,255,0.14)"/>
+    <circle cx="16" cy="14" r="5" fill="#fde047"/>
+    <text x="28" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.06em">VERTEXPRO</text>
+  </g>
+  <text x="48" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Demand to PO Assignment</text>
+  <text x="48" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="rgba(255,255,255,0.75)">Konversi Demand yang disetujui menjadi Purchase Order secara langsung</text>
+
+  <!-- Main Illustration Canvas -->
+  <g transform="translate(48, 150)">
+    <g transform="translate(0, 0)" filter="url(#shadow)">
+    <rect width="704" height="400" rx="18" fill="#ffffff"/>
+    
+          <rect x="28" y="36" width="270" height="328" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="48" y="68" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Demand #DM-2026-104</text>
+          <g transform="translate(48, 84)">
+    <rect width="96" height="24" rx="12" fill="#dcfce7"/>
+    <text x="48" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#166534">Approved</text>
+  </g>
+          <text x="48" y="136" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Item: Server Rack 42U</text>
+          <text x="48" y="162" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Qty: 2 Unit</text>
+          <text x="48" y="188" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Dept: IT Infrastructure</text>
+          <rect x="48" y="294" width="230" height="42" rx="10" fill="#0c4a6e"/>
+          <text x="163" y="320" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fde047">Assign ke PO →</text>
+
+          <path d="M312 200 h64" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+
+          <rect x="390" y="36" width="286" height="328" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="410" y="68" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0c4a6e">Purchase Order #PO-884</text>
+          <g transform="translate(410, 84)">
+    <rect width="120" height="24" rx="12" fill="#e0f2fe"/>
+    <text x="60" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0369a1">Auto-Generated</text>
+  </g>
+          <text x="410" y="136" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Vendor: PT Solusi Data</text>
+          <text x="410" y="162" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Total: Rp 34.000.000</text>
+          <text x="410" y="188" font-family="system-ui, sans-serif" font-size="12" fill="#16a34a">Data terbawa otomatis</text>
+        
+  </g>
+  </g>
+</svg>

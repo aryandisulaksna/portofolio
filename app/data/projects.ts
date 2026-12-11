@@ -19,7 +19,7 @@ export const projects: Project[] = [
     type: "Web Application",
     year: "2024",
     tags: ["Next.js", "React", "Tailwind CSS", "PWA"],
-    thumbnail: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "/illustrations/vertex-hr/01-hris-dashboard.svg",
     summary: "Sistem HRIS internal berbasis web yang bisa diakses dari mana saja dan diinstal langsung di HP layaknya aplikasi native.",
     description: "Vertex HR adalah sistem HRIS internal yang dirancang agar tim HR dan karyawan bisa bekerja lebih efisien — dari mana saja, kapan saja. Dibangun dengan Next.js, React, dan Tailwind CSS, aplikasi ini hadir sebagai Progressive Web App (PWA) yang bisa diinstal langsung di smartphone tanpa perlu App Store. Mulai dari pengelolaan data karyawan, payroll otomatis, absensi, cuti, lembur, hingga laporan dan audit trail — semua terintegrasi dalam satu platform yang ringan, cepat, dan mudah digunakan.",
     highlights: [
@@ -35,14 +35,11 @@ export const projects: Project[] = [
       "Dashboard interaktif — ringkasan data HR real-time dalam tampilan visual yang informatif untuk pengambilan keputusan yang lebih cepat.",
     ],
     images: [
-      "/vertexhr/Screenshot 2026-05-29 095035.png",
-      "/vertexhr/Screenshot 2026-05-29 095143.png",
-      "/vertexhr/Screenshot 2026-05-29 095204.png",
-      "/vertexhr/Screenshot 2026-05-29 095213.png",
-      "/vertexhr/Screenshot 2026-05-29 095222.png",
-      "/vertexhr/Screenshot 2026-05-29 095235.png",
-      "/vertexhr/Screenshot 2026-05-29 095241.png",
-      "/vertexhr/Screenshot 2026-05-29 095255.png",
+      "/illustrations/vertex-hr/01-hris-dashboard.svg",
+      "/illustrations/vertex-hr/02-payroll-slip.svg",
+      "/illustrations/vertex-hr/03-attendance-log.svg",
+      "/illustrations/vertex-hr/04-leave-approval.svg",
+      "/illustrations/vertex-hr/05-pwa-mobile.svg",
     ],
   },
   {
@@ -51,7 +48,7 @@ export const projects: Project[] = [
     type: "Web Application",
     year: "2024",
     tags: ["Python", "Flask", "Enkripsi"],
-    thumbnail: "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "/illustrations/vertex-vault/01-encrypted-dms.svg",
     summary: "Sistem penyimpanan dokumen terpusat berbasis Flask dengan enkripsi end-to-end — file hanya bisa dibaca dan diunduh melalui sistem, tidak bisa diakses langsung dari server.",
     description: "VertexVault adalah aplikasi document management system (DMS) internal yang dibangun dengan Python Flask. Semua file yang diunggah dienkripsi sebelum disimpan di server — artinya siapapun yang membuka file langsung dari storage server tidak akan bisa membacanya. Akses, preview, dan unduhan hanya bisa dilakukan melalui sistem VertexVault dengan autentikasi yang valid. Dirancang untuk menjaga kerahasiaan dokumen perusahaan sekaligus memudahkan pengelolaan arsip secara terstruktur.",
     highlights: [
@@ -65,11 +62,11 @@ export const projects: Project[] = [
       "Analitik storage — ringkasan jumlah file, total storage yang digunakan, distribusi jenis dokumen, dan statistik upload untuk monitoring kapasitas.",
     ],
     images: [
-      "/vertexvault/vv-dashboard.png",
-      "/vertexvault/Screenshot 2026-05-29 103837.png",
-      "/vertexvault/Screenshot 2026-05-29 103843.png",
-      "/vertexvault/Screenshot 2026-05-29 103851.png",
-      "/vertexvault/Screenshot 2026-05-29 103902.png",
+      "/illustrations/vertex-vault/01-encrypted-dms.svg",
+      "/illustrations/vertex-vault/02-auto-folder-date.svg",
+      "/illustrations/vertex-vault/03-search-tagging.svg",
+      "/illustrations/vertex-vault/04-storage-analytics.svg",
+      "/illustrations/vertex-vault/05-secure-download.svg",
     ],
   },
   {
@@ -78,7 +75,7 @@ export const projects: Project[] = [
     type: "Desktop Application",
     year: "2023",
     tags: ["Python", "Data Matrix", "Zebra Printer"],
-    thumbnail: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "/illustrations/barcode-label-printer/01-datamatrix-generator.svg",
     summary: "Aplikasi desktop Python untuk generate dan print label Data Matrix ke printer Zebra — memenuhi requirement barcode customer dengan format konten yang presisi dan terstandarisasi.",
     description: "Aplikasi ini dibangun untuk memenuhi kebutuhan pelabelan produk sebagai supplier — bukan label generik, melainkan Data Matrix dengan struktur konten spesifik yang hanya bisa dibaca oleh aplikasi scanner milik customer. Setiap label memuat data krusial seperti tanggal produksi, kode part, dan informasi tracking yang dibutuhkan untuk penelusuran jika terjadi issue di lapangan. Dicetak langsung ke printer Zebra tanpa logo, sesuai standar label industri yang ditetapkan customer.",
     highlights: [
@@ -93,7 +90,11 @@ export const projects: Project[] = [
       "Analisis & statistik — summary cetak hari ini, statistik per project, analisa jam cetak aktif, dan deteksi part yang tidak aktif dalam periode tertentu.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80",
+      "/illustrations/barcode-label-printer/01-datamatrix-generator.svg",
+      "/illustrations/barcode-label-printer/02-zebra-printer.svg",
+      "/illustrations/barcode-label-printer/03-batch-queue.svg",
+      "/illustrations/barcode-label-printer/04-database-import.svg",
+      "/illustrations/barcode-label-printer/05-print-analytics.svg",
     ],
   },
   {
@@ -102,7 +103,7 @@ export const projects: Project[] = [
     type: "Desktop Application",
     year: "2024",
     tags: ["Python", "Camera", "Barcode"],
-    thumbnail: "https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "/illustrations/guest-log-app/01-camera-checkin.svg",
     summary: "Aplikasi manajemen tamu berbasis Python dengan kamera, barcode check-in otomatis, dan guard seal — menggantikan buku tamu manual dengan sistem yang lebih aman dan tertelusuri.",
     description: "Guest Log App dirancang untuk menggantikan proses pencatatan tamu manual yang rentan terhadap data tidak akurat dan celah keamanan. Setiap tamu yang masuk difoto langsung oleh kamera aplikasi, check-in dilakukan otomatis via scan barcode, dan kamera tamu wajib disegel oleh security sebelum proses check-in diizinkan. Seluruh data kunjungan — foto, identitas, keperluan, asal instansi, hingga durasi berada di area perusahaan — tersimpan di database dan bisa diakses kapan saja untuk keperluan audit dan keamanan.",
     highlights: [
@@ -115,7 +116,11 @@ export const projects: Project[] = [
       "Database terpusat — seluruh riwayat kunjungan tersimpan permanen, bisa dicari dan difilter untuk keperluan investigasi atau audit keamanan.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=1200&q=80",
+      "/illustrations/guest-log-app/01-camera-checkin.svg",
+      "/illustrations/guest-log-app/02-barcode-scan.svg",
+      "/illustrations/guest-log-app/03-guard-seal.svg",
+      "/illustrations/guest-log-app/04-visitor-dashboard.svg",
+      "/illustrations/guest-log-app/05-security-checkout.svg",
     ],
   },
   {
@@ -124,7 +129,7 @@ export const projects: Project[] = [
     type: "Web Application",
     year: "2024",
     tags: ["Python", "Flask", "Procurement"],
-    thumbnail: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "/illustrations/vertex-pro/01-demand-to-po.svg",
     summary: "Sistem manajemen dokumen pengadaan internal — dari pembuatan Demand, Purchase Order, hingga Outsource Document — dalam satu platform terpusat yang menggantikan proses manual berbasis spreadsheet.",
     description: "VertexPRO lahir dari kebutuhan nyata di lapangan: proses pembuatan dokumen pengadaan yang selama ini dikerjakan manual lewat spreadsheet terpisah, rawan human error, dan sulit dilacak statusnya. Dibangun dengan Python Flask, aplikasi ini menyatukan seluruh alur dokumen — mulai dari Demand yang bisa langsung di-assign menjadi PO, pembuatan Outsource Document, hingga laporan dan analisa pengadaan — dalam satu sistem yang terstruktur, terdokumentasi, dan bisa diakses oleh semua pihak yang berkepentingan sesuai hak aksesnya. Hasilnya: proses pengadaan yang lebih cepat, transparan, dan mudah diaudit.",
     highlights: [
@@ -138,7 +143,11 @@ export const projects: Project[] = [
       "Riwayat perubahan dokumen — setiap revisi tercatat lengkap dengan siapa yang mengubah, kapan, dan apa yang diubah.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80",
+      "/illustrations/vertex-pro/01-demand-to-po.svg",
+      "/illustrations/vertex-pro/02-outsource-doc.svg",
+      "/illustrations/vertex-pro/03-procurement-analytics.svg",
+      "/illustrations/vertex-pro/04-excel-import-export.svg",
+      "/illustrations/vertex-pro/05-document-tracking.svg",
     ],
   },
   {
@@ -147,7 +156,7 @@ export const projects: Project[] = [
     type: "Web Application (PWA)",
     year: "2025",
     tags: ["Next.js", "TypeScript", "PWA", "QR Code"],
-    thumbnail: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "/illustrations/vertex-eq/01-qr-inspection.svg",
     summary: "Sistem inspeksi dan maintenance equipment berbasis template dengan QR code, multi-level approval, dan dukungan offline — dirancang agar teknisi di lapangan bisa bekerja tanpa hambatan koneksi.",
     description: "VertexEQ mengubah cara tim maintenance dan engineering mengelola inspeksi peralatan. Alih-alih mengisi form kertas atau spreadsheet yang rawan hilang dan sulit dilacak, teknisi cukup scan QR code pada perangkat, pilih template inspeksi yang sesuai, dan isi konten yang diperlukan — sistem akan otomatis menyesuaikan format dokumen berdasarkan template yang dipilih. Dibangun sebagai PWA dengan Next.js dan TypeScript, aplikasi ini mendukung mode offline penuh dengan sync queue, sehingga inspeksi tetap bisa dilakukan meski di area tanpa sinyal sekalipun. Sistem multi-level approval memastikan setiap dokumen inspeksi melewati proses verifikasi yang ketat sebelum dianggap selesai, dan audit trail yang sangat detail memudahkan investigasi jika ditemukan issue pada perangkat.",
     highlights: [
@@ -161,7 +170,11 @@ export const projects: Project[] = [
       "Dashboard maintenance — ringkasan status inspeksi, perangkat yang overdue, tren issue per area, dan performa tim maintenance dalam satu tampilan.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80",
+      "/illustrations/vertex-eq/01-qr-inspection.svg",
+      "/illustrations/vertex-eq/02-smart-template.svg",
+      "/illustrations/vertex-eq/03-multi-approval.svg",
+      "/illustrations/vertex-eq/04-offline-sync.svg",
+      "/illustrations/vertex-eq/05-issue-investigation.svg",
     ],
   },
   {
@@ -170,7 +183,7 @@ export const projects: Project[] = [
     type: "Web Application (PWA)",
     year: "2025",
     tags: ["Next.js", "TypeScript", "Framer Motion", "PWA"],
-    thumbnail: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "/illustrations/vertex-log/01-wrs-inbound.svg",
     summary: "Sistem warehouse management dua arah — WRS untuk alur receiving hingga penyimpanan, DLS untuk hasil produksi hingga pengiriman — dengan label QR unik, serial number harian, dan traceability penuh per label.",
     description: "VertexLOG adalah sistem warehouse management yang dirancang untuk menjawab tantangan nyata di lingkungan manufaktur: bagaimana melacak setiap unit barang dari saat diterima di gudang hingga keluar sebagai produk jadi yang siap dikirim, dengan akurasi dan kecepatan yang tidak bisa dicapai oleh sistem manual. Sistem ini terbagi menjadi dua aplikasi yang saling terintegrasi — WRS (Warehouse Receiving System) yang menangani alur inbound dari receiving hingga penyimpanan di warehouse, dan DLS (Delivery & Logistics System) yang menangani alur outbound dari hasil produksi hingga pengiriman ke customer. Setiap unit memiliki label QR yang unik dan tidak pernah sama satu sama lain, dengan serial number yang otomatis reset setiap hari. Dibangun dengan Next.js, TypeScript, dan Framer Motion, dengan dukungan offline mode dan sync queue untuk memastikan operasional gudang tidak terganggu meski koneksi tidak stabil.",
     highlights: [
@@ -184,7 +197,11 @@ export const projects: Project[] = [
       "Dashboard warehouse real-time — stok terkini, pergerakan barang hari ini, status pengiriman, dan alert untuk item yang perlu perhatian.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80",
+      "/illustrations/vertex-log/01-wrs-inbound.svg",
+      "/illustrations/vertex-log/02-dls-outbound.svg",
+      "/illustrations/vertex-log/03-unique-qr-label.svg",
+      "/illustrations/vertex-log/04-traceability.svg",
+      "/illustrations/vertex-log/05-warehouse-dashboard.svg",
     ],
   },
   {
@@ -193,7 +210,7 @@ export const projects: Project[] = [
     type: "Web Application",
     year: "2025",
     tags: ["Next.js", "TypeScript", "RBAC", "Quality Control"],
-    thumbnail: "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "/illustrations/vertex-qc/01-incoming-qc.svg",
     summary: "Sistem quality control dua modul — Incoming QC dan GP12 — dengan pendekatan form inspection per area, RBAC ketat, dashboard analitik mendalam, dan audit trail lengkap untuk standar kualitas yang tidak bisa dikompromikan.",
     description: "VertexQC dibangun untuk menjawab kebutuhan quality control di lingkungan manufaktur yang menuntut presisi dan akuntabilitas tinggi. Sistem ini hadir dalam dua modul yang saling melengkapi: Incoming QC untuk inspeksi material dan komponen yang masuk dari supplier, dan GP12 untuk inspeksi proses produksi di setiap area. Pendekatan berbasis form inspection memungkinkan inspektor mengisi data langsung di titik inspeksi menggunakan perangkat apapun, sementara sistem RBAC yang ketat memastikan setiap user hanya bisa mengakses dan memodifikasi data sesuai peran dan area tanggung jawabnya. Dashboard analitik yang komprehensif memberikan gambaran lengkap tentang tren kualitas, tingkat defect per supplier atau area, dan performa inspeksi — semua dalam tampilan yang dirancang khusus sesuai kebutuhan tim QC di lapangan. Dengan audit trail yang mencatat setiap transaksi, tidak ada satu pun aktivitas yang luput dari pencatatan.",
     highlights: [
@@ -207,7 +224,11 @@ export const projects: Project[] = [
       "Cetak laporan — laporan inspeksi bisa dicetak langsung dari sistem dalam format yang sesuai standar, siap untuk dokumentasi fisik atau submission.",
     ],
     images: [
-      "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1200&q=80",
+      "/illustrations/vertex-qc/01-incoming-qc.svg",
+      "/illustrations/vertex-qc/02-gp12-inspection.svg",
+      "/illustrations/vertex-qc/03-rbac-control.svg",
+      "/illustrations/vertex-qc/04-defect-analytics.svg",
+      "/illustrations/vertex-qc/05-qc-report.svg",
     ],
   },
 ];

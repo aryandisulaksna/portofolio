@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+
+  <!-- Decorative ambient blobs -->
+  <circle cx="690" cy="90" r="140" fill="#fde047" opacity="0.14"/>
+  <circle cx="100" cy="520" r="160" fill="#fde047" opacity="0.10"/>
+
+  <!-- Top header bar -->
+  <g transform="translate(48, 36)">
+    <rect x="0" y="0" width="130" height="28" rx="14" fill="rgba(255,255,255,0.14)"/>
+    <circle cx="16" cy="14" r="5" fill="#fde047"/>
+    <text x="28" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff" letter-spacing="0.06em">IMPORT &amp; EXPORT</text>
+  </g>
+  <text x="48" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Import Excel &amp; Export Laporan</text>
+  <text x="48" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="rgba(255,255,255,0.75)">Impor data vendor/item massal dan ekspor laporan siap audit</text>
+
+  <!-- Main Illustration Canvas -->
+  <g transform="translate(48, 150)">
+    <g transform="translate(0, 0)" filter="url(#shadow)">
+    <rect width="704" height="400" rx="18" fill="#ffffff"/>
+    
+          <rect x="28" y="28" width="310" height="344" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+          <text x="48" y="64" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#166534">Import Data Excel</text>
+          <text x="48" y="96" font-family="system-ui, sans-serif" font-size="12" fill="#15803d">• Master Vendor</text>
+          <text x="48" y="122" font-family="system-ui, sans-serif" font-size="12" fill="#15803d">• Katalog Item &amp; Harga</text>
+          <text x="48" y="148" font-family="system-ui, sans-serif" font-size="12" fill="#15803d">• Validasi Otomatis</text>
+          <rect x="48" y="290" width="270" height="44" rx="10" fill="#16a34a"/>
+          <text x="183" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Upload .XLSX</text>
+
+          <rect x="366" y="28" width="310" height="344" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="386" y="64" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#0f172a">Export Laporan Audit</text>
+          <text x="386" y="96" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Rekap PO per Periode</text>
+          <text x="386" y="122" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Analisa Pengeluaran</text>
+          <text x="386" y="148" font-family="system-ui, sans-serif" font-size="12" fill="#475569">• Format PDF &amp; Excel</text>
+          <rect x="386" y="290" width="270" height="44" rx="10" fill="#0c4a6e"/>
+          <text x="521" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fde047">Download Report</text>
+        
+  </g>
+  </g>
+</svg>

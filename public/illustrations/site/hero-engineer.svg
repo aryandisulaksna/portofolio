@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" fill="none">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f2e22"/>
+      <stop offset="100%" stop-color="#143d2d"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#heroBg)"/>
+  <circle cx="640" cy="180" r="210" fill="#facc15" opacity="0.14"/>
+  <circle cx="140" cy="840" r="220" fill="#22c55e" opacity="0.12"/>
+
+  <!-- Code & Infra Window -->
+  <g transform="translate(64, 140)" filter="url(#sh)">
+    <rect width="672" height="440" rx="24" fill="#0f172a" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+    <circle cx="36" cy="34" r="7" fill="#ef4444"/>
+    <circle cx="60" cy="34" r="7" fill="#facc15"/>
+    <circle cx="84" cy="34" r="7" fill="#22c55e"/>
+    <text x="120" y="39" font-family="monospace" font-size="14" fill="#94a3b8">aryandi@infra-core:~</text>
+    <line x1="0" y1="64" x2="672" y2="64" stroke="#1e293b" stroke-width="2"/>
+
+    <text x="36" y="110" font-family="monospace" font-size="16" fill="#22c55e">$ systemctl status vertex-services</text>
+    <text x="36" y="144" font-family="monospace" font-size="15" fill="#e2e8f0">● vertex-hr.service     <tspan fill="#4ade80">active (running)</tspan></text>
+    <text x="36" y="176" font-family="monospace" font-size="15" fill="#e2e8f0">● vertex-vault.service  <tspan fill="#4ade80">active (encrypted)</tspan></text>
+    <text x="36" y="208" font-family="monospace" font-size="15" fill="#e2e8f0">● vertex-eq.service     <tspan fill="#4ade80">active (offline-sync)</tspan></text>
+    <text x="36" y="240" font-family="monospace" font-size="15" fill="#e2e8f0">● vertex-log.service    <tspan fill="#4ade80">active (wrs/dls)</tspan></text>
+    <text x="36" y="272" font-family="monospace" font-size="15" fill="#e2e8f0">● vertex-qc.service     <tspan fill="#4ade80">active (gp12)</tspan></text>
+
+    <rect x="36" y="312" width="600" height="92" rx="14" fill="#1e293b"/>
+    <text x="58" y="346" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#facc15">NETWORK &amp; SERVER HEALTH</text>
+    <text x="58" y="378" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#ffffff">99.98% Uptime • MikroTik &amp; VMware</text>
+  </g>
+
+  <!-- Bottom Role Cards -->
+  <g transform="translate(64, 620)" filter="url(#sh)">
+    <rect width="320" height="160" rx="20" fill="#ffffff"/>
+    <text x="28" y="48" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f2e22">INFRASTRUCTURE</text>
+    <text x="28" y="84" font-family="system-ui, sans-serif" font-size="22" font-weight="900" fill="#0f172a">Network &amp; Server</text>
+    <text x="28" y="114" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Router, Switch, NAS, CCTV</text>
+  </g>
+  <g transform="translate(416, 620)" filter="url(#sh)">
+    <rect width="320" height="160" rx="20" fill="#facc15"/>
+    <text x="28" y="48" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f2e22">DEVELOPMENT</text>
+    <text x="28" y="84" font-family="system-ui, sans-serif" font-size="22" font-weight="900" fill="#0f2e22">Web &amp; Internal Apps</text>
+    <text x="28" y="114" font-family="system-ui, sans-serif" font-size="14" fill="#143d2d">Next.js, Python, PWA</text>
+  </g>
+
+  <text x="400" y="880" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#ffffff">Aryandi Sulaksana</text>
+  <text x="400" y="914" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#facc15">IT Engineer • Fullstack Developer</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" fill="none">
+  <defs>
+    <linearGradient id="profBg" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#143d2d"/>
+      <stop offset="100%" stop-color="#091f16"/>
+    </linearGradient>
+    <filter id="sh2" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#profBg)"/>
+  <circle cx="660" cy="140" r="160" fill="#facc15" opacity="0.14"/>
+
+  <g transform="translate(64, 80)" filter="url(#sh2)">
+    <rect width="672" height="640" rx="28" fill="#ffffff"/>
+    <rect x="36" y="36" width="600" height="120" rx="18" fill="#0f2e22"/>
+    <text x="64" y="84" font-family="system-ui, sans-serif" font-size="22" font-weight="900" fill="#ffffff">IT Operations + Software Engineering</text>
+    <text x="64" y="118" font-family="system-ui, sans-serif" font-size="15" fill="#facc15">Dari troubleshooting jaringan hingga membangun sistem internal</text>
+
+    <rect x="36" y="184" width="286" height="190" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="60" y="226" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f2e22">INFRASTRUCTURE</text>
+    <text x="60" y="260" font-family="system-ui, sans-serif" font-size="14" fill="#475569">• MikroTik &amp; Switch</text>
+    <text x="60" y="290" font-family="system-ui, sans-serif" font-size="14" fill="#475569">• VMware &amp; Windows Server</text>
+    <text x="60" y="320" font-family="system-ui, sans-serif" font-size="14" fill="#475569">• NAS Backup &amp; CCTV</text>
+
+    <rect x="350" y="184" width="286" height="190" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+    <text x="374" y="226" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#854d0e">SOFTWARE &amp; WEB</text>
+    <text x="374" y="260" font-family="system-ui, sans-serif" font-size="14" fill="#713f12">• Next.js &amp; TypeScript</text>
+    <text x="374" y="290" font-family="system-ui, sans-serif" font-size="14" fill="#713f12">• Python &amp; Flask</text>
+    <text x="374" y="320" font-family="system-ui, sans-serif" font-size="14" fill="#713f12">• PWA &amp; Automation</text>
+
+    <rect x="36" y="402" width="600" height="196" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="64" y="446" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#0f172a">Pendekatan Kerja</text>
+    <text x="64" y="484" font-family="system-ui, sans-serif" font-size="14" fill="#475569">1. Pahami masalah operasional langsung di lapangan</text>
+    <text x="64" y="516" font-family="system-ui, sans-serif" font-size="14" fill="#475569">2. Rancang solusi praktis — jaringan, sistem, atau aplikasi</text>
+    <text x="64" y="548" font-family="system-ui, sans-serif" font-size="14" fill="#475569">3. Deploy, training user, dan dokumentasi rapi</text>
+  </g>
+</svg>
