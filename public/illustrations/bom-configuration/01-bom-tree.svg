@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="690" cy="90" r="140" fill="#94a3b8" opacity="0.14"/>
+  <circle cx="100" cy="520" r="160" fill="#94a3b8" opacity="0.10"/>
+  <g transform="translate(48, 36)">
+    <rect width="150" height="28" rx="14" fill="rgba(255,255,255,0.14)"/>
+    <circle cx="16" cy="14" r="5" fill="#94a3b8"/>
+    <text x="28" y="18" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff">PROTOTYPE • BOM</text>
+  </g>
+  <text x="48" y="96" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#ffffff">Bill-of-Materials Structure</text>
+  <text x="48" y="122" font-family="system-ui, sans-serif" font-size="14" fill="rgba(255,255,255,0.75)">Multi-level component hierarchy for manufacturing</text>
+  <g transform="translate(48, 154)" filter="url(#sh)">
+    <rect width="704" height="396" rx="20" fill="#ffffff"/>
+    
+      <rect x="28" y="28" width="648" height="70" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+      <circle cx="60" cy="63" r="10" fill="#1e293b"/>
+      <text x="86" y="58" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Parent Assembly: Interior Trim</text>
+      <text x="86" y="78" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Top-level finished good</text>
+      <rect x="536" y="49" width="120" height="28" rx="14" fill="#94a3b8" opacity="0.22"/>
+      <text x="596" y="67" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1e293b">Level 0</text>
+    
+      <rect x="28" y="114" width="648" height="70" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <circle cx="60" cy="149" r="10" fill="#1e293b"/>
+      <text x="86" y="144" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Sub-Assembly: Base Frame</text>
+      <text x="86" y="164" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Molded polymer + clips</text>
+      <rect x="536" y="135" width="120" height="28" rx="14" fill="#94a3b8" opacity="0.22"/>
+      <text x="596" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1e293b">Level 1</text>
+    
+      <rect x="28" y="200" width="648" height="70" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <circle cx="60" cy="235" r="10" fill="#1e293b"/>
+      <text x="86" y="230" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Raw Material: Resin &amp; Fabric</text>
+      <text x="86" y="250" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Measured per unit</text>
+      <rect x="536" y="221" width="120" height="28" rx="14" fill="#94a3b8" opacity="0.22"/>
+      <text x="596" y="239" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1e293b">Level 2</text>
+    
+      <rect x="28" y="286" width="648" height="70" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <circle cx="60" cy="321" r="10" fill="#1e293b"/>
+      <text x="86" y="316" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Fasteners &amp; Labels</text>
+      <text x="86" y="336" font-family="system-ui, sans-serif" font-size="12" fill="#64748b">Standard packaging components</text>
+      <rect x="536" y="307" width="120" height="28" rx="14" fill="#94a3b8" opacity="0.22"/>
+      <text x="596" y="325" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1e293b">Level 2</text>
+    
+  </g>
+</svg>

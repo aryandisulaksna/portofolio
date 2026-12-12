@@ -17,12 +17,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aryandi Sulaksana — IT Specialist | Network, VMware, CCTV, IP-PABX",
+  title: "Aryandi Sulaksana — IT Engineer",
   description:
-    "Portfolio dan CV interaktif Aryandi Sulaksana, IT Specialist dengan 10+ tahun pengalaman di network infrastructure, VMware vSphere, CCTV, IP-PABX, Windows Server, dan IT support.",
+    "Portfolio of Aryandi Sulaksana, IT Engineer with 12 years in IT. Network infrastructure, Windows Server, VMware vSphere, CCTV, IP-PABX, and internal production applications.",
   openGraph: {
-    title: "Aryandi Sulaksana — IT Specialist",
-    description: "IT Engineer di Yanfeng Global Automotive. Network · VMware · CCTV · IP-PABX.",
+    title: "Aryandi Sulaksana — IT Engineer",
+    description: "IT Engineer at an automotive manufacturer. Network · VMware · CCTV · IP-PABX · Internal Apps.",
     type: "website",
   },
   icons: {
@@ -37,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className={`${jakartaSans.variable} ${geistMono.variable} antialiased overflow-x-hidden`}>
         <LanguageProvider>{children}</LanguageProvider>
       </body>

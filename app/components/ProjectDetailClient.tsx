@@ -23,6 +23,15 @@ export default function ProjectDetailClient({
   const t = getT(locale);
   const item = getLocalizedProject(project, locale);
 
+  const statusLabel =
+    item.status === "production"
+      ? locale === "en"
+        ? "Production"
+        : "Produksi"
+      : locale === "en"
+        ? "Prototype"
+        : "Prototipe";
+
   return (
     <main className="mx-auto w-[min(calc(100%-1.5rem),860px)] pb-28 pt-20 md:pt-24">
       {/* Top Bar: Back + Language Toggle */}
@@ -39,6 +48,15 @@ export default function ProjectDetailClient({
       {/* Header */}
       <div className="mt-8">
         <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={
+              item.status === "production"
+                ? "rounded-full bg-forest px-3 py-1 text-xs font-black text-sun"
+                : "rounded-full border border-zinc-400/50 px-3 py-1 text-xs font-bold text-zinc-500"
+            }
+          >
+            {statusLabel}
+          </span>
           <span className="rounded-full bg-sun-light px-3 py-1 text-xs font-black text-forest">
             {item.type}
           </span>
@@ -47,39 +65,99 @@ export default function ProjectDetailClient({
         <h1 className="mt-4 text-3xl font-black leading-tight text-zinc-950 md:text-5xl">
           {item.title}
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-8 text-zinc-600 text-justify md:text-lg">
+        <p className="mt-4 max-w-2xl text-base leading-8 text-zinc-600 md:text-lg">
           {item.description}
         </p>
       </div>
 
-      {/* Tags */}
-      <div className="mt-6 flex flex-wrap gap-2">
-        {item.tags.map((tag) => (
-          <span
-            key={tag}
-            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-950/8 px-3 py-1.5 text-xs font-bold text-zinc-600"
-          >
-            <Tag size={11} weight="bold" />
-            {tag}
-          </span>
-        ))}
+      {/* Tags & Metric */}
+      {(item.tags.length > 0 || item.metric) && (
+        <div className="mt-6 flex flex-wrap gap-2">
+          {item.metric && (
+            <span className="inline-flex items-center rounded-full bg-forest/10 px-3 py-1.5 text-xs font-black text-forest">
+              {item.metric}
+            </span>
+          )}
+          {item.tags.map((tag) => (
+            <span
+              key={tag}
+              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-950/8 px-3 py-1.5 text-xs font-bold text-zinc-600"
+            >
+              <Tag size={11} weight="bold" />
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Structured Case Details */}
+      <div className="mt-8 grid gap-4 rounded-2xl border border-zinc-950/8 bg-white p-6 shadow-sm sm:grid-cols-2">
+        {item.problem && (
+          <div>
+            <p className="text-xs font-black uppercase tracking-wider text-forest">
+              {locale === "en" ? "Problem" : "Masalah"}
+            </p>
+            <p className="mt-1 text-sm leading-6 text-zinc-700">{item.problem}</p>
+          </div>
+        )}
+        <div>
+          <p className="text-xs font-black uppercase tracking-wider text-forest">
+            {locale === "en" ? "Solution" : "Solusi"}
+          </p>
+          <p className="mt-1 text-sm leading-6 text-zinc-700">{item.solution}</p>
+        </div>
+        <div className="sm:col-span-2">
+          <p className="text-xs font-black uppercase tracking-wider text-forest">
+            {locale === "en" ? "My role" : "Peran saya"}
+          </p>
+          <p className="mt-1 text-sm leading-6 text-zinc-700">{item.myRole}</p>
+        </div>
+        {item.result && (
+          <div>
+            <p className="text-xs font-black uppercase tracking-wider text-forest">
+              {locale === "en" ? "Result" : "Hasil"}
+            </p>
+            <p className="mt-1 text-sm leading-6 text-zinc-700">{item.result}</p>
+          </div>
+        )}
+        {(item.tags.length > 0 || item.hosting) && (
+          <div>
+            <p className="text-xs font-black uppercase tracking-wider text-forest">
+              {locale === "en" ? "Stack and hosting" : "Stack dan hosting"}
+            </p>
+            <p className="mt-1 text-sm leading-6 text-zinc-700">
+              {[item.tags.length > 0 ? item.tags.join(", ") : null, item.hosting]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Thumbnail */}
-      <div className="mt-10 overflow-hidden rounded-2xl border border-zinc-950/6 bg-zinc-50 shadow-[0_16px_60px_oklch(18%_0.025_145_/_0.14)]">
-        <Image
-          src={item.thumbnail}
-          alt={item.title}
-          width={1200}
-          height={675}
-          className="w-full object-contain"
-          priority
-        />
+      <div className="mt-10">
+        <div className="overflow-hidden rounded-2xl border border-zinc-950/6 bg-zinc-50 shadow-[0_16px_60px_oklch(18%_0.025_145_/_0.14)]">
+          <Image
+            src={item.thumbnail}
+            alt={item.title}
+            width={1200}
+            height={675}
+            className="w-full object-contain"
+            priority
+          />
+        </div>
+        <p className="mt-2 text-center text-xs text-zinc-400">
+          {locale === "en"
+            ? "Illustrative mockup. No real data shown."
+            : "Mockup ilustrasi. Tidak menampilkan data asli."}
+        </p>
       </div>
 
-      {/* Highlights */}
+      {/* Key Features */}
       <div className="mt-12">
-        <h2 className="text-xl font-black text-zinc-950">{t.detail.highlights}</h2>
+        <h2 className="text-xl font-black text-zinc-950">
+          {locale === "en" ? "Key features" : "Fitur Utama"}
+        </h2>
         <ul className="mt-5 grid gap-3">
           {item.highlights.map((h) => (
             <li key={h} className="flex items-start gap-3">
@@ -99,6 +177,11 @@ export default function ProjectDetailClient({
         <div className="mt-12">
           <h2 className="mb-5 text-xl font-black text-zinc-950">{t.detail.gallery}</h2>
           <ProjectCarousel images={item.images} title={item.title} />
+          <p className="mt-2 text-center text-xs text-zinc-400">
+            {locale === "en"
+              ? "Illustrative mockup. No real data shown."
+              : "Mockup ilustrasi. Tidak menampilkan data asli."}
+          </p>
         </div>
       )}
 
@@ -117,7 +200,7 @@ export default function ProjectDetailClient({
       )}
 
       {/* Prev / Next */}
-      <div className="mt-16 grid gap-4 border-t border-zinc-950/8 pt-10 grid-cols-1 sm:grid-cols-2">
+      <div className="mt-16 grid grid-cols-1 gap-4 border-t border-zinc-950/8 pt-10 sm:grid-cols-2">
         {prev ? (
           <Link
             href={`/projects/${prev.slug}`}

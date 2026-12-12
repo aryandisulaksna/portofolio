@@ -11,30 +11,38 @@ type Tool = {
   slug?: string;       // Simple Icons CDN slug
   localGray?: string;  // path ke file di /public untuk versi gray (pakai CSS filter)
   localColor?: string; // path ke file di /public untuk versi berwarna
+  wordmark?: string;   // clean text wordmark when logo is not in simple-icons
+  scale?: number;      // optional scale for legibility (e.g. VMware, Hikvision)
 };
 
 export const toolsData: Tool[] = [
-  // Dev stack
-  { name: "Next.js",      slug: "nextdotjs",  color: "000000" },
-  { name: "OpenAI Codex", color: "000000",    localGray: "/codex-color.svg",      localColor: "/codex-color.svg" },
-  { name: "Antigravity",  color: "4285F4",    localGray: "/antigravity-color.svg", localColor: "/antigravity-color.svg" },
-  { name: "Python",       slug: "python",     color: "3776AB" },
-  { name: "Supabase",     slug: "supabase",   color: "3FCF8E" },
-  { name: "Vercel",       color: "000000",    localGray: "/vercel.svg",            localColor: "/vercel.svg" },
-  // IT Infra
-  { name: "MikroTik",     slug: "mikrotik",   color: "CC0000" },
-  { name: "VMware",       slug: "vmware",     color: "607078" },
-  { name: "OBS Studio",   slug: "obsstudio",  color: "302E31" },
-  // CCTV
-  { name: "Dahua",        color: "E31E24",    localGray: "/Dahua_Technology_logo.svg",  localColor: "/Dahua_Technology_logo.svg" },
-  { name: "Hikvision",    color: "E31E24",    localGray: "/Hikvision_logo.svg",          localColor: "/Hikvision_logo.svg" },
-  // Creative
-  { name: "CapCut",       color: "000000",    localGray: "/capcut.svg",            localColor: "/capcut.svg" },
+  // Infrastructure
+  { name: "VMware",         slug: "vmware",   color: "607078", scale: 1.25 },
+  { name: "Windows Server", color: "0078D4",  localGray: "/logos/windows-server.svg", localColor: "/logos/windows-server.svg" },
+  { name: "SQL Server",     color: "CC2927",  localGray: "/logos/sql-server.svg",     localColor: "/logos/sql-server.svg" },
+  { name: "MikroTik",       slug: "mikrotik", color: "CC0000" },
+  { name: "Zabbix",         color: "D40000",  localGray: "/logos/zabbix.svg",         localColor: "/logos/zabbix.svg" },
+  { name: "PRTG",           color: "003B73",  localGray: "/logos/prtg.svg",           localColor: "/logos/prtg.svg" },
+  { name: "Dahua",          color: "E31E24",  localGray: "/Dahua_Technology_logo.svg",  localColor: "/Dahua_Technology_logo.svg" },
+  { name: "Hikvision",      color: "E31E24",  localGray: "/Hikvision_logo.svg",          localColor: "/Hikvision_logo.svg", scale: 1.25 },
+  // Development
+  { name: "Python",            slug: "python",     color: "3776AB" },
+  { name: "Flask",             slug: "flask",      color: "000000" },
+  { name: "PHP (CodeIgniter)", slug: "php",        color: "777BB4" },
+  { name: "MySQL",             slug: "mysql",      color: "4479A1" },
+  { name: "Next.js",           slug: "nextdotjs",  color: "000000" },
+  { name: "TypeScript",        slug: "typescript", color: "3178C6" },
+  { name: "Supabase",          slug: "supabase",   color: "3FCF8E" },
+  { name: "Vercel",            color: "000000",    localGray: "/vercel.svg", localColor: "/vercel.svg" },
+  // AI-assisted development
+  { name: "AI-assisted development (OpenAI Codex)", color: "000000", localGray: "/codex-color.svg",       localColor: "/codex-color.svg" },
+  { name: "AI-assisted development (Antigravity)",  color: "4285F4", localGray: "/antigravity-color.svg", localColor: "/antigravity-color.svg" },
 ];
 
 function ToolCard({ tool, index }: { tool: Tool; index: number }) {
   const isLocal = !!tool.localColor;
   const isCdn   = !!tool.slug;
+  const isWord  = !!tool.wordmark;
 
   return (
     <motion.div
@@ -45,7 +53,10 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
       whileHover={{ y: -6 }}
       className="group relative flex flex-col items-center gap-3 rounded-2xl border border-zinc-950/6 bg-white px-4 py-6 shadow-[0_4px_20px_oklch(18%_0.025_145_/_0.06)] transition-all duration-300 hover:shadow-[0_12px_40px_oklch(18%_0.025_145_/_0.12)] active:shadow-[0_12px_40px_oklch(18%_0.025_145_/_0.12)] cursor-default select-none"
     >
-      <div className="relative flex size-10 items-center justify-center">
+      <div
+        className="relative flex size-10 items-center justify-center"
+        style={tool.scale ? { transform: `scale(${tool.scale})` } : undefined}
+      >
         {isLocal ? (
           <Image
             src={tool.localColor!}
@@ -74,6 +85,15 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
             onTouchEnd={(e) => { (e.currentTarget as HTMLImageElement).style.filter = "grayscale(1) opacity(0.5) brightness(0.8)"; }}
             unoptimized
           />
+        ) : isWord ? (
+          <span
+            className="flex size-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 font-mono text-xs font-black tracking-tight text-zinc-400 transition-colors duration-300 group-hover:border-transparent"
+            style={{ ["--hover-color" as string]: tool.color }}
+          >
+            <span className="transition-colors duration-300 group-hover:text-zinc-900">
+              {tool.wordmark}
+            </span>
+          </span>
         ) : null}
       </div>
 

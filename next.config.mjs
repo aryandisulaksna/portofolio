@@ -13,6 +13,20 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/projects/vertex-vault",
+        destination: "/#portofolio",
+        permanent: true,
+      },
+      {
+        source: "/projects/vertex-eq",
+        destination: "/#portofolio",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
