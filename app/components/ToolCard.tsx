@@ -63,12 +63,7 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
             alt={tool.name}
             width={40}
             height={40}
-            className="size-10 object-contain transition-all duration-300"
-            style={{ filter: "grayscale(1) opacity(0.5) brightness(0.8)" }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLImageElement).style.filter = "none"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLImageElement).style.filter = "grayscale(1) opacity(0.5) brightness(0.8)"; }}
-            onTouchStart={(e) => { (e.currentTarget as HTMLImageElement).style.filter = "none"; }}
-            onTouchEnd={(e) => { (e.currentTarget as HTMLImageElement).style.filter = "grayscale(1) opacity(0.5) brightness(0.8)"; }}
+            className="size-10 object-contain transition-all duration-300 grayscale opacity-50 brightness-75 group-hover:grayscale-0 group-hover:opacity-100 group-hover:brightness-100 group-active:grayscale-0 group-active:opacity-100 group-active:brightness-100"
             unoptimized
           />
         ) : isCdn ? (
@@ -77,12 +72,7 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
             alt={tool.name}
             width={40}
             height={40}
-            className="size-10 object-contain transition-all duration-300"
-            style={{ filter: "grayscale(1) opacity(0.5) brightness(0.8)" }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLImageElement).style.filter = "none"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLImageElement).style.filter = "grayscale(1) opacity(0.5) brightness(0.8)"; }}
-            onTouchStart={(e) => { (e.currentTarget as HTMLImageElement).style.filter = "none"; }}
-            onTouchEnd={(e) => { (e.currentTarget as HTMLImageElement).style.filter = "grayscale(1) opacity(0.5) brightness(0.8)"; }}
+            className="size-10 object-contain transition-all duration-300 grayscale opacity-50 brightness-75 group-hover:grayscale-0 group-hover:opacity-100 group-hover:brightness-100 group-active:grayscale-0 group-active:opacity-100 group-active:brightness-100"
             unoptimized
           />
         ) : isWord ? (

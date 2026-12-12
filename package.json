@@ -1,6 +1,13 @@
 {
   "name": "landingpage",
   "version": "1.0.0",
+  "browserslist": [
+    "chrome >= 100",
+    "edge >= 100",
+    "safari >= 15.4",
+    "firefox >= 100",
+    "ios >= 15.4"
+  ],
   "description": "",
   "scripts": {
     "dev": "next dev",

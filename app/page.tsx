@@ -287,53 +287,49 @@ export default function Home() {
 
               {/* Copy */}
               <div>
-                <MotionDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-                  className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-sun-light px-4 py-2 text-sm font-bold text-forest">
+                <div className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-sun-light px-4 py-2 text-sm font-bold text-forest">
                   <span className="relative flex size-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-forest opacity-60" />
                     <span className="relative inline-flex size-2 rounded-full bg-forest" />
                   </span>
                   {t.hero.badge}
-                </MotionDiv>
+                </div>
 
-                <MotionDiv initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
+                <div>
                   <h1 className="mt-5 text-4xl font-black leading-[1] tracking-tight text-zinc-950 sm:text-5xl lg:text-6xl">
                     <span className="block">IT Engineer.</span>
                     <span className="block text-sun">{locale === "en" ? "12 years in IT." : "12 tahun di IT."}</span>
                   </h1>
-                </MotionDiv>
+                </div>
 
-                <MotionDiv initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
+                <div>
                   <p className="mt-5 text-base leading-7 text-zinc-600">
                     {locale === "en"
                       ? "I build the IT that keeps an automotive plant running, and replace paper and Excel with systems people actually use."
                       : "Saya membangun infrastruktur IT yang menjaga operasional pabrik otomotif tetap berjalan, serta menggantikan kertas dan Excel dengan sistem yang benar-benar dipakai."}
                   </p>
-                </MotionDiv>
+                </div>
 
-                <MotionDiv initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}
-                  className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-wrap gap-3">
                   <a href="#portofolio" className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-black text-zinc-50 active:scale-95 transition-transform">
                     {t.hero.ctaPrimary} <ArrowRight size={16} weight="bold" />
                   </a>
                   <a href="#profil" className="inline-flex items-center gap-2 rounded-xl border-2 border-zinc-950/12 bg-white/80 px-5 py-3 text-sm font-black text-zinc-900 active:scale-95 transition-transform">
                     {locale === "en" ? "About Me" : "Tentang Saya"}
                   </a>
-                </MotionDiv>
+                </div>
 
-                <MotionDiv initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.45 }}
-                  className="mt-8 border-t border-zinc-950/8 pt-5">
+                <div className="mt-8 border-t border-zinc-950/8 pt-5">
                   <p className="text-xs font-bold leading-6 text-zinc-600">
                     {locale === "en"
                       ? "12 years in IT | 10 production apps | 150-user HRIS | 2 plants built from scratch | VPN replaced by private fiber optic"
                       : "12 tahun di IT | 10 aplikasi produksi | HRIS 150 user | 2 pabrik dibangun dari nol | VPN diganti fiber optic privat"}
                   </p>
-                </MotionDiv>
+                </div>
               </div>
 
               {/* Visual — desktop only */}
-              <MotionDiv initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.2 }}
-                className="hidden lg:block relative">
+              <div className="hidden lg:block relative">
                 <div className="absolute -inset-6 rounded-full bg-sun/20 blur-3xl" aria-hidden="true" />
                 <div className="relative overflow-hidden rounded-3xl shadow-[0_24px_60px_oklch(18%_0.025_145_/_0.2)]">
                   <Image src="/illustrations/site/hero-engineer.jpg"
@@ -344,7 +340,7 @@ export default function Home() {
                 <div className="absolute -bottom-3 -right-3 z-10 grid size-16 place-items-center rounded-full bg-sun text-[7px] font-black uppercase tracking-widest text-forest spin-slow">
                   <span className="text-center">Portfolio · CV ·</span>
                 </div>
-              </MotionDiv>
+              </div>
 
             </div>
           </div>

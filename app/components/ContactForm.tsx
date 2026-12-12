@@ -15,8 +15,10 @@ export default function ContactForm() {
   const turnstileRef = useRef<HTMLDivElement>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
+  const [formFocused, setFormFocused] = useState(false);
+
   useEffect(() => {
-    if (!siteKey || typeof window === "undefined") return;
+    if (!siteKey || !formFocused || typeof window === "undefined") return;
     const renderWidget = () => {
       const w = window as unknown as { turnstile?: { render: (el: HTMLElement, opts: Record<string, unknown>) => void } };
       if (w.turnstile && turnstileRef.current && turnstileRef.current.childElementCount === 0) {
@@ -37,7 +39,7 @@ export default function ContactForm() {
     } else {
       renderWidget();
     }
-  }, [siteKey]);
+  }, [siteKey, formFocused]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -80,7 +82,11 @@ export default function ContactForm() {
   const inputClass = "min-h-11 w-full rounded-xl border border-zinc-950/8 bg-zinc-50 px-4 text-zinc-900 outline-none focus:border-forest focus:ring-2 focus:ring-forest/10 transition-all";
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4 rounded-2xl border border-zinc-950/6 bg-white p-5 shadow-sm">
+    <form
+      onSubmit={handleSubmit}
+      onFocus={() => setFormFocused(true)}
+      className="grid gap-4 rounded-2xl border border-zinc-950/6 bg-white p-5 shadow-sm"
+    >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-bold text-zinc-700">
           {t.contact.form.nameLabel}
