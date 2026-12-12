@@ -91,16 +91,21 @@ export default function CardCarousel({
           </button>
 
           {/* Dot indicators */}
-          <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 gap-1">
+          <div className="absolute bottom-1 left-1/2 z-10 flex -translate-x-1/2 gap-0.5">
             {images.map((_, i) => (
               <button
                 key={i}
+                type="button"
                 onClick={(e) => handleDot(e, i)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === current ? "w-4 bg-white" : "w-1.5 bg-white/50"
-                }`}
                 aria-label={`Slide ${i + 1}`}
-              />
+                className="flex min-h-6 min-w-6 items-center justify-center p-1"
+              >
+                <span
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    i === current ? "w-4 bg-white" : "w-1.5 bg-white/50"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </>

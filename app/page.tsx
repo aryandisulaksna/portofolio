@@ -451,8 +451,8 @@ export default function Home() {
               <h2 className="mt-4 text-2xl font-black sm:text-3xl md:text-4xl">
                 {t.tools.titleStart} <span className="text-sun">{t.tools.titleHighlight}</span>
               </h2>
-              <p className="mt-3 text-sm text-zinc-500 sm:hidden">{t.tools.hintMobile}</p>
-              <p className="mt-3 text-sm text-zinc-500 hidden sm:block">{t.tools.hintDesktop}</p>
+              <p className="mt-3 text-sm text-zinc-600 sm:hidden">{t.tools.hintMobile}</p>
+              <p className="mt-3 text-sm text-zinc-600 hidden sm:block">{t.tools.hintDesktop}</p>
             </Reveal>
             <ToolsGrid />
           </div>
@@ -594,9 +594,9 @@ export default function Home() {
               <h2 className="mt-4 text-2xl font-black leading-tight text-zinc-950 sm:text-3xl md:text-4xl">
                 {t.creative.titleStart} <span className="text-sun">{t.creative.titleHighlight}</span>
               </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-500">
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-600">
                 {t.creative.subtitle}
-                <span className="ml-1 text-zinc-400">{t.creative.footnote}</span>
+                <span className="ml-1 text-zinc-600">{t.creative.footnote}</span>
               </p>
             </Reveal>
 
@@ -628,7 +628,7 @@ export default function Home() {
                         <div className="mt-2 flex items-end justify-between gap-2">
                           <div>
                             <h3 className="text-sm font-black leading-tight text-zinc-950">{work.title}</h3>
-                            <p className="mt-0.5 text-[11px] text-zinc-400">{work.year}</p>
+                            <p className="mt-0.5 text-[11px] text-zinc-600">{work.year}</p>
                           </div>
                           <MotionDiv whileHover={{ rotate: 45 }}
                             className="grid size-8 shrink-0 place-items-center rounded-lg bg-forest text-sun group-hover:bg-zinc-900 transition-colors">

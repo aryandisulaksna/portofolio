@@ -204,3 +204,13 @@ main > section:not(#top) {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }
+
+/* WCAG AA contrast for sun-colored display text on light backgrounds */
+.text-sun {
+  color: #b45309;
+}
+#profil .text-sun,
+footer .text-sun,
+.bg-forest .text-sun {
+  color: #facc15;
+}
