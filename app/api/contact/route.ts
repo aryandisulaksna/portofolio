@@ -2,6 +2,8 @@ import { Resend } from 'resend'
 import { NextResponse } from 'next/server'
 import AutoReplyTemplate from '../../../emails/AutoReplyTemplate'
 
+export const preferredRegion = 'sin1';
+
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const RATE_MAX = 5;
 const ipHits = new Map<string, number[]>();

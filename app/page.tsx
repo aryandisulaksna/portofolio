@@ -366,7 +366,7 @@ export default function Home() {
                 const Icon = svc.icon;
                 return (
                   <Reveal key={svc.title} delay={i * 0.05}>
-                    <div className="h-full rounded-2xl border border-zinc-950/6 bg-white p-5 shadow-sm">
+                    <div className="h-full rounded-2xl border border-zinc-950/6 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-forest/25 hover:shadow-[0_14px_36px_rgba(15,46,34,0.12)]">
                       <div className={`grid size-11 place-items-center rounded-xl ${svc.accent} ${svc.accent === "bg-sun" ? "text-forest" : "text-sun"}`}>
                         <Icon size={22} weight="duotone" />
                       </div>

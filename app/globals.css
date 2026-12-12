@@ -198,3 +198,9 @@ button {
     inset 1px 0 2px rgba(56, 189, 248, 0.18),
     0 12px 40px rgba(15, 46, 34, 0.14);
 }
+
+/* Skip offscreen layout & paint work */
+main > section:not(#top) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}

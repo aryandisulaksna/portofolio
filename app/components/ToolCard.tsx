@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 
 const SI = "https://cdn.simpleicons.org";
@@ -39,19 +38,14 @@ export const toolsData: Tool[] = [
   { name: "AI-assisted development (Antigravity)",  color: "4285F4", localGray: "/antigravity-color.svg", localColor: "/antigravity-color.svg" },
 ];
 
-function ToolCard({ tool, index }: { tool: Tool; index: number }) {
+function ToolCard({ tool }: { tool: Tool; index: number }) {
   const isLocal = !!tool.localColor;
   const isCdn   = !!tool.slug;
   const isWord  = !!tool.wordmark;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -6 }}
-      className="group relative flex flex-col items-center gap-3 rounded-2xl border border-zinc-950/6 bg-white px-4 py-6 shadow-[0_4px_20px_oklch(18%_0.025_145_/_0.06)] transition-all duration-300 hover:shadow-[0_12px_40px_oklch(18%_0.025_145_/_0.12)] active:shadow-[0_12px_40px_oklch(18%_0.025_145_/_0.12)] cursor-default select-none"
+    <div
+      className="group relative flex flex-col items-center gap-3 rounded-2xl border border-zinc-950/6 bg-white px-4 py-6 shadow-[0_4px_20px_oklch(18%_0.025_145_/_0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_oklch(18%_0.025_145_/_0.12)] active:shadow-[0_12px_40px_oklch(18%_0.025_145_/_0.12)] cursor-default select-none"
     >
       <div
         className="relative flex size-10 items-center justify-center"
@@ -90,7 +84,7 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
       <p className="text-center text-[11px] font-bold leading-tight text-zinc-500 transition-colors duration-300 group-hover:text-zinc-900 group-active:text-zinc-900 w-full break-words">
         {tool.name}
       </p>
-    </motion.div>
+    </div>
   );
 }
 

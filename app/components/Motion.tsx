@@ -1,290 +1,167 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform, type MotionProps } from "framer-motion";
-import type { ElementType, ReactNode, MouseEvent } from "react";
-import { useRef, useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, type ReactNode, type AnchorHTMLAttributes, type HTMLAttributes } from "react";
 
-// ─── Reveal ──────────────────────────────────────────────────────────────────
-type RevealProps = {
-  as?: ElementType;
+export function CursorGlow() {
+  const glowRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let rafId = 0;
+    let tx = -600;
+    let ty = -600;
+    let cx = -600;
+    let cy = -600;
+
+    const tick = () => {
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      if (glowRef.current) {
+        glowRef.current.style.transform = `translate3d(${cx - 260}px, ${cy - 260}px, 0)`;
+      }
+      if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={glowRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed left-0 top-0 z-30 hidden size-[520px] rounded-full lg:block"
+      style={{
+        transform: "translate3d(-600px, -600px, 0)",
+        willChange: "transform",
+        background: "radial-gradient(circle, rgba(250, 204, 21, 0.24) 0%, rgba(250, 204, 21, 0.08) 40%, rgba(250, 204, 21, 0) 70%)",
+      }}
+    />
+  );
+}
+
+export function Reveal({
+  children,
+  className = "",
+}: {
   children: ReactNode;
   className?: string;
   delay?: number;
-} & MotionProps;
-
-export function Reveal({
-  as = "div",
-  children,
-  className,
-  delay = 0,
-  ...props
-}: RevealProps) {
-  const Component = motion.create(as);
-  return (
-    <Component
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={className}
-      {...props}
-    >
-      {children}
-    </Component>
-  );
+}) {
+  return <div className={className}>{children}</div>;
 }
 
-// ─── Tilt Card ────────────────────────────────────────────────────────────────
 export function TiltCard({
   children,
-  className,
+  className = "",
 }: {
   children: ReactNode;
   className?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [8, -8]), { stiffness: 300, damping: 30 });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-8, 8]), { stiffness: 300, damping: 30 });
-
-  const handleMouseMove = useCallback((e: MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    x.set((e.clientX - rect.left) / rect.width - 0.5);
-    y.set((e.clientY - rect.top) / rect.height - 0.5);
-  }, [x, y]);
-
-  const handleMouseLeave = useCallback(() => {
-    x.set(0);
-    y.set(0);
-  }, [x, y]);
-
   return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      className={className}
+    <div
+      className={`transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_14px_36px_rgba(15,46,34,0.12)] ${className}`}
     >
       {children}
-    </motion.div>
-  );
-}
-// ─── Magnetic Button ─────────────────────────────────────────────────────────
-export function MagneticButton({
-  children,
-  className,
-  href,
-  strength = 0.35,
-}: {
-  children: ReactNode;
-  className?: string;
-  href?: string;
-  strength?: number;
-}) {
-  const ref = useRef<HTMLElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 200, damping: 20 });
-  const springY = useSpring(y, { stiffness: 200, damping: 20 });
-  const [isTouch, setIsTouch] = useState(false);
-
-  useEffect(() => {
-    setIsTouch(window.matchMedia("(pointer: coarse)").matches);
-  }, []);
-
-  const handleMouseMove = useCallback((e: MouseEvent<HTMLElement>) => {
-    if (isTouch || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    x.set((e.clientX - cx) * strength);
-    y.set((e.clientY - cy) * strength);
-  }, [x, y, strength, isTouch]);
-
-  const handleMouseLeave = useCallback(() => {
-    x.set(0);
-    y.set(0);
-  }, [x, y]);
-
-  const Tag = href ? motion.a : motion.button;
-
-  return (
-    <Tag
-      ref={ref as React.RefObject<HTMLAnchorElement & HTMLButtonElement>}
-      href={href}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={isTouch ? {} : { x: springX, y: springY }}
-      whileTap={{ scale: 0.96 }}
-      className={className}
-    >
-      {children}
-    </Tag>
-  );
-}
-// ─── Text Scramble ────────────────────────────────────────────────────────────
-const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-
-export function ScrambleText({
-  text,
-  className,
-  trigger = true,
-}: {
-  text: string;
-  className?: string;
-  trigger?: boolean;
-}) {
-  const [display, setDisplay] = useState(text);
-  const frameRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    if (!trigger) return;
-    let iteration = 0;
-    const total = text.length * 3;
-
-    const tick = () => {
-      setDisplay(
-        text
-          .split("")
-          .map((char, i) => {
-            if (char === " ") return " ";
-            if (i < iteration / 3) return text[i];
-            return CHARS[Math.floor(Math.random() * CHARS.length)];
-          })
-          .join("")
-      );
-      iteration++;
-      if (iteration <= total) {
-        frameRef.current = setTimeout(tick, 28);
-      }
-    };
-    tick();
-    return () => {
-      if (frameRef.current) clearTimeout(frameRef.current);
-    };
-  }, [text, trigger]);
-
-  return <span className={className}>{display}</span>;
-}
-
-// ─── Cursor Glow ─────────────────────────────────────────────────────────────
-export function CursorGlow() {
-  const x = useMotionValue(-200);
-  const y = useMotionValue(-200);
-  const springX = useSpring(x, { stiffness: 80, damping: 18 });
-  const springY = useSpring(y, { stiffness: 80, damping: 18 });
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    setIsMobile(window.matchMedia("(pointer: coarse)").matches);
-    const move = (e: globalThis.MouseEvent) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
-    };
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
-  }, [x, y]);
-
-  // Don't render on touch devices — no cursor
-  if (isMobile) return null;
-
-  return (
-    <motion.div
-      className="pointer-events-none fixed inset-0 z-0 hidden md:block"
-      aria-hidden="true"
-    >
-      <motion.div
-        style={{
-          left: springX,
-          top: springY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        className="absolute h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,oklch(78%_0.17_80_/_0.12)_0%,transparent_70%)]"
-      />
-    </motion.div>
-  );
-}
-
-// ─── Floating Orbs ────────────────────────────────────────────────────────────
-export function FloatingOrbs() {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden hidden md:block" aria-hidden="true">
-      {[
-        { size: 420, x: "60%", y: "8%", color: "oklch(78% 0.17 80 / 0.22)", delay: 0, duration: 9 },
-        { size: 280, x: "5%", y: "55%", color: "oklch(40% 0.08 148 / 0.18)", delay: 2, duration: 11 },
-        { size: 180, x: "45%", y: "70%", color: "oklch(78% 0.17 80 / 0.14)", delay: 4, duration: 7 },
-      ].map((orb, i) => (
-        <motion.div
-          key={i}
-          className="absolute rounded-full blur-3xl"
-          style={{
-            width: orb.size,
-            height: orb.size,
-            left: orb.x,
-            top: orb.y,
-            background: orb.color,
-          }}
-          animate={{
-            y: [0, -30, 0],
-            x: [0, 15, 0],
-            scale: [1, 1.08, 1],
-          }}
-          transition={{
-            duration: orb.duration,
-            delay: orb.delay,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
     </div>
   );
 }
 
-// ─── Counter ─────────────────────────────────────────────────────────────────
-export function AnimatedCounter({
-  value,
-  suffix = "",
-  className,
-}: {
-  value: number;
-  suffix?: string;
-  className?: string;
-}) {
-  const [count, setCount] = useState(0);
-  const [inView, setInView] = useState(false);
-  const ref = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setInView(true); },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const step = Math.ceil(value / 40);
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= value) { setCount(value); clearInterval(timer); }
-      else setCount(start);
-    }, 30);
-    return () => clearInterval(timer);
-  }, [inView, value]);
-
-  return <span ref={ref} className={className}>{count}{suffix}</span>;
+export function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: string }) {
+  return (
+    <span>
+      {value}
+      {suffix}
+    </span>
+  );
 }
 
-// ─── Re-exports ───────────────────────────────────────────────────────────────
-export const MotionDiv = motion.div;
-export const MotionA = motion.a;
-export const MotionSpan = motion.span;
-export const MotionSection = motion.section;
+type MotionDivProps = HTMLAttributes<HTMLDivElement> & {
+  initial?: unknown;
+  animate?: unknown;
+  whileInView?: unknown;
+  whileHover?: unknown;
+  viewport?: unknown;
+  transition?: unknown;
+};
+
+export function MotionDiv({
+  children,
+  className = "",
+  initial: _i,
+  animate: _a,
+  whileInView: _wiv,
+  whileHover: _wh,
+  viewport: _v,
+  transition: _t,
+  ...rest
+}: MotionDivProps) {
+  return (
+    <div className={className} {...rest}>
+      {children}
+    </div>
+  );
+}
+
+type MotionAProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+  initial?: unknown;
+  animate?: unknown;
+  whileHover?: unknown;
+  transition?: unknown;
+};
+
+export function MotionA({
+  children,
+  className = "",
+  initial: _i,
+  animate: _a,
+  whileHover: _wh,
+  transition: _t,
+  ...rest
+}: MotionAProps) {
+  return (
+    <a className={`transition-transform duration-200 hover:-translate-y-1 ${className}`} {...rest}>
+      {children}
+    </a>
+  );
+}
+
+type MotionSpanProps = HTMLAttributes<HTMLSpanElement> & {
+  initial?: unknown;
+  animate?: unknown;
+  whileHover?: unknown;
+  transition?: unknown;
+};
+
+export function MotionSpan({
+  children,
+  className = "",
+  initial: _i,
+  animate: _a,
+  whileHover: _wh,
+  transition: _t,
+  ...rest
+}: MotionSpanProps) {
+  return (
+    <span className={className} {...rest}>
+      {children}
+    </span>
+  );
+}
