@@ -2,8 +2,12 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
+import { useLanguage } from "../context/LanguageContext";
+import { getT } from "../data/translations";
 
 export default function WhatsAppButton() {
+  const { locale } = useLanguage();
+  const t = getT(locale);
   const [visible, setVisible] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
 
@@ -14,8 +18,8 @@ export default function WhatsAppButton() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const phone = "628511045536";
-  const message = encodeURIComponent("Halo Aryandi, saya tertarik untuk berdiskusi lebih lanjut.");
+  const phone = "6285111045536";
+  const message = encodeURIComponent(t.whatsapp.message);
   const href = `https://wa.me/${phone}?text=${message}`;
 
   return (
@@ -37,7 +41,7 @@ export default function WhatsAppButton() {
                 exit={{ opacity: 0, x: 8 }}
                 className="absolute right-14 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-xl bg-zinc-900 px-3 py-2 text-xs font-bold text-white shadow-lg"
               >
-                Chat via WhatsApp
+                {t.whatsapp.tooltip}
                 <span className="absolute right-[-6px] top-1/2 -translate-y-1/2 border-4 border-transparent border-l-zinc-900" />
               </motion.div>
             )}

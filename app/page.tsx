@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import type { ReactNode } from "react";
 import {
@@ -10,6 +12,9 @@ import ToolsGrid from "./components/ToolCard";
 import CardCarousel from "./components/CardCarousel";
 import WhatsAppButton from "./components/WhatsAppButton";
 import ContactForm from "./components/ContactForm";
+import LanguageToggle from "./components/LanguageToggle";
+import { useLanguage } from "./context/LanguageContext";
+import { getT } from "./data/translations";
 import { projects } from "./data/projects";
 import { creativeWorks } from "./data/creative";
 
@@ -33,9 +38,30 @@ const services = [
 ];
 
 const timeline = [
-  { period: "Des 2014 – Mei 2021",    role: "IT Support — Mega Persada Group",              desc: "Technical support end user, maintenance jaringan & server, pengelolaan software, dan pengembangan infrastruktur teknologi. (6 tahun 5 bulan)" },
-  { period: "Mei 2021 – Sekarang",    role: "IT Engineer — Yanfeng Global Automotive",      desc: "Mengelola infrastruktur jaringan & teknologi perusahaan multinasional, monitoring performa sistem, manajemen hardware/software, dan koordinasi vendor." },
-  { period: "2020",                   role: "S1 Sistem Informasi — Univ. Kebangsaan Bdg",   desc: "Lulus Sarjana Sistem Informasi. Diperkuat sertifikasi Coursera (System Administration, Technical Support, Networking) dan MikroTik Certified." },
+  {
+    period: "Des 2014 – Mei 2021",
+    periodEn: "Dec 2014 – May 2021",
+    role: "IT Support — Mega Persada Group",
+    roleEn: "IT Support — Mega Persada Group",
+    desc: "Technical support end user, maintenance jaringan & server, pengelolaan software, dan pengembangan infrastruktur teknologi. (6 tahun 5 bulan)",
+    descEn: "End-user technical support, network & server maintenance, software management, and IT infrastructure development. (6 years 5 months)",
+  },
+  {
+    period: "Mei 2021 – Sekarang",
+    periodEn: "May 2021 – Present",
+    role: "IT Engineer — Yanfeng Global Automotive",
+    roleEn: "IT Engineer — Yanfeng Global Automotive",
+    desc: "Mengelola infrastruktur jaringan & teknologi perusahaan multinasional, monitoring performa sistem, manajemen hardware/software, dan koordinasi vendor.",
+    descEn: "Managing multinational company network & technology infrastructure, system performance monitoring, hardware/software management, and vendor coordination.",
+  },
+  {
+    period: "2020",
+    periodEn: "2020",
+    role: "S1 Sistem Informasi — Univ. Kebangsaan Bdg",
+    roleEn: "B.Sc. Information Systems — Univ. Kebangsaan Bdg",
+    desc: "Lulus Sarjana Sistem Informasi. Diperkuat sertifikasi Coursera (System Administration, Technical Support, Networking) dan MikroTik Certified.",
+    descEn: "Bachelor of Information Systems graduate. Strengthened with Coursera certifications (System Administration, Technical Support, Networking) and MikroTik Certified.",
+  },
 ];
 
 // ─── Section Title ────────────────────────────────────────────────────────────
@@ -57,6 +83,9 @@ function SectionTitle({ kicker, title }: { kicker: string; title: ReactNode }) {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function Home() {
+  const { locale } = useLanguage();
+  const t = getT(locale);
+
   return (
     <>
       <a className="skip-link" href="#main">Lewati ke konten</a>
@@ -80,16 +109,19 @@ export default function Home() {
             </a>
 
             <div className="hidden items-center gap-0.5 md:flex">
-              {navItems.map((item) => (
-                <a key={item} className="rounded-xl px-4 py-2 text-sm font-semibold text-zinc-600 transition-all hover:bg-zinc-950/6 hover:text-zinc-950" href={`#${item.toLowerCase()}`}>
-                  {item}
+              {t.nav.map((item) => (
+                <a key={item.id} className="rounded-xl px-4 py-2 text-sm font-semibold text-zinc-600 transition-all hover:bg-zinc-950/6 hover:text-zinc-950" href={`#${item.id}`}>
+                  {item.label}
                 </a>
               ))}
             </div>
 
-            <a href="#kontak" className="shrink-0 rounded-xl bg-forest px-4 py-2 text-sm font-black text-zinc-50 hover:bg-zinc-900 active:scale-95 transition-all">
-              Kontak
-            </a>
+            <div className="flex items-center gap-2 shrink-0">
+              <LanguageToggle />
+              <a href="#kontak" className="shrink-0 rounded-xl bg-forest px-4 py-2 text-sm font-black text-zinc-50 hover:bg-zinc-900 active:scale-95 transition-all">
+                {t.navCta}
+              </a>
+            </div>
           </nav>
         </MotionDiv>
       </header>
@@ -109,35 +141,39 @@ export default function Home() {
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-forest opacity-60" />
                     <span className="relative inline-flex size-2 rounded-full bg-forest" />
                   </span>
-                  Tersedia untuk peluang baru
+                  {t.hero.badge}
                 </MotionDiv>
 
                 <MotionDiv initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
                   <h1 className="mt-5 text-4xl font-black leading-[1] tracking-tight text-zinc-950 sm:text-5xl lg:text-6xl">
-                    <span className="block">IT Engineer.</span>
-                    <span className="block text-sun">Siap bergerak.</span>
+                    <span className="block">{t.hero.titleStart}</span>
+                    <span className="block text-sun">{t.hero.titleHighlight}</span>
                   </h1>
                 </MotionDiv>
 
                 <MotionDiv initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
                   <p className="mt-5 text-base leading-7 text-zinc-600">
-                    Saya <strong className="font-black text-zinc-900">Aryandi Sulaksana</strong> — IT Specialist dengan 10+ tahun pengalaman. Network infrastructure, web & SaaS, VMware, CCTV, IP-PABX, foto, video, dan livestreaming — semua dikerjakan dengan standar yang sama: solid, terdokumentasi, dan berdampak nyata.
+                    {locale === "en" ? (
+                      <>I am <strong className="font-black text-zinc-900">Aryandi Sulaksana</strong> — an IT Specialist with 10+ years of experience. Network infrastructure, web &amp; SaaS, VMware, CCTV, IP-PABX, photography, video, and livestreaming — all delivered with the same standard: solid, well-documented, and impactful.</>
+                    ) : (
+                      <>Saya <strong className="font-black text-zinc-900">Aryandi Sulaksana</strong> — IT Specialist dengan 10+ tahun pengalaman. Network infrastructure, web &amp; SaaS, VMware, CCTV, IP-PABX, foto, video, dan livestreaming — semua dikerjakan dengan standar yang sama: solid, terdokumentasi, dan berdampak nyata.</>
+                    )}
                   </p>
                 </MotionDiv>
 
                 <MotionDiv initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}
                   className="mt-6 flex flex-wrap gap-3">
                   <a href="#portofolio" className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-3 text-sm font-black text-zinc-50 active:scale-95 transition-transform">
-                    Lihat Portofolio <ArrowRight size={16} weight="bold" />
+                    {t.hero.ctaPrimary} <ArrowRight size={16} weight="bold" />
                   </a>
                   <a href="#profil" className="inline-flex items-center gap-2 rounded-xl border-2 border-zinc-950/12 bg-white/80 px-5 py-3 text-sm font-black text-zinc-900 active:scale-95 transition-transform">
-                    Tentang Saya
+                    {locale === "en" ? "About Me" : "Tentang Saya"}
                   </a>
                 </MotionDiv>
 
                 <MotionDiv initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.45 }}
                   className="mt-8 flex gap-8 border-t border-zinc-950/8 pt-6">
-                  {[{ val: 10, suffix: "+", label: "Tahun" }, { val: 16, suffix: "+", label: "Tools" }, { val: 4, suffix: "", label: "Sertifikasi" }].map(({ val, suffix, label }) => (
+                  {[{ val: 10, suffix: "+", label: locale === "en" ? "Years" : "Tahun" }, { val: 16, suffix: "+", label: "Tools" }, { val: 4, suffix: "", label: locale === "en" ? "Certifications" : "Sertifikasi" }].map(({ val, suffix, label }) => (
                     <div key={label}>
                       <p className="text-2xl font-black text-zinc-950"><AnimatedCounter value={val} suffix={suffix} /></p>
                       <p className="text-xs font-semibold text-zinc-500">{label}</p>
@@ -213,24 +249,30 @@ export default function Home() {
               <Reveal delay={0.1}>
                 <div className="inline-flex items-center gap-2 rounded-full border border-sun/30 bg-sun/10 px-4 py-1.5 w-fit">
                   <Sparkle size={12} weight="fill" className="text-sun" aria-hidden="true" />
-                  <p className="font-mono text-xs font-black uppercase tracking-widest text-sun">Profil</p>
+                  <p className="font-mono text-xs font-black uppercase tracking-widest text-sun">{t.profile.kicker}</p>
                 </div>
                 <h2 className="mt-4 text-2xl font-black leading-tight sm:text-3xl md:text-4xl">
-                  IT Specialist yang juga bisa <span className="text-sun">develop dan berkreasi.</span>
+                  {t.profile.titleStart} <span className="text-sun">{t.profile.titleHighlight}</span>
                 </h2>
                 <p className="mt-4 text-sm leading-7 text-zinc-50/75">
-                  Lebih dari 10 tahun di dunia IT — dari helpdesk di Mega Persada Group, hingga IT Engineer di Yanfeng Global Automotive Interiors Indonesia. Di luar pekerjaan utama, aktif membangun web, SaaS, dan aplikasi internal. Ditambah kemampuan foto, video, dan livestreaming.
+                  {locale === "en"
+                    ? "Over 10 years in IT — from helpdesk at Mega Persada Group to IT Engineer at Yanfeng Global Automotive Interiors Indonesia. Outside of my core role, I actively build web apps, SaaS, and internal tools, complemented by photography, video, and livestreaming skills."
+                    : "Lebih dari 10 tahun di dunia IT — dari helpdesk di Mega Persada Group, hingga IT Engineer di Yanfeng Global Automotive Interiors Indonesia. Di luar pekerjaan utama, aktif membangun web, SaaS, dan aplikasi internal. Ditambah kemampuan foto, video, dan livestreaming."}
                 </p>
 
                 {/* Vertex branding note */}
                 <div className="mt-5 rounded-2xl border border-sun/20 bg-sun/10 p-4">
-                  <p className="text-xs font-black uppercase tracking-widest text-sun">Tentang nama "Vertex"</p>
+                  <p className="text-xs font-black uppercase tracking-widest text-sun">{locale === "en" ? 'About the name "Vertex"' : 'Tentang nama "Vertex"'}</p>
                   <p className="mt-2 text-sm leading-6 text-zinc-50/75">
-                    Aplikasi-aplikasi yang saya bangun — VertexHR, VertexVault, dan lainnya — menggunakan brand <strong className="text-zinc-50">Vertex</strong> sebagai sistem penamaan internal di perusahaan tempat saya bekerja saat ini. Konsepnya sederhana: satu brand, banyak produk. Tinggal tambah subname, domain pun rapi. Ini memudahkan pengelolaan dan identitas antar aplikasi tetap konsisten.
+                    {locale === "en" ? (
+                      <>The applications I build — VertexHR, VertexVault, and others — use <strong className="text-zinc-50">Vertex</strong> as an internal naming system at my current company. The concept is simple: one brand, many products. Just add a subname, and the domain stays clean and consistent.</>
+                    ) : (
+                      <>Aplikasi-aplikasi yang saya bangun — VertexHR, VertexVault, dan lainnya — menggunakan brand <strong className="text-zinc-50">Vertex</strong> sebagai sistem penamaan internal di perusahaan tempat saya bekerja saat ini. Konsepnya sederhana: satu brand, banyak produk. Tinggal tambah subname, domain pun rapi. Ini memudahkan pengelolaan dan identitas antar aplikasi tetap konsisten.</>
+                    )}
                   </p>
                 </div>
                 <div className="mt-6 grid grid-cols-3 gap-4 border-t border-zinc-50/12 pt-6">
-                  {[{ val: 10, suffix: "+", label: "Tahun" }, { val: 16, suffix: "+", label: "Tools" }, { val: 4, suffix: "", label: "Sertifikasi" }].map(({ val, suffix, label }) => (
+                  {[{ val: 10, suffix: "+", label: locale === "en" ? "Years" : "Tahun" }, { val: 16, suffix: "+", label: "Tools" }, { val: 4, suffix: "", label: locale === "en" ? "Certifications" : "Sertifikasi" }].map(({ val, suffix, label }) => (
                     <div key={label}>
                       <p className="text-2xl font-black text-sun"><AnimatedCounter value={val} suffix={suffix} /></p>
                       <p className="text-xs font-semibold text-zinc-50/60">{label}</p>
@@ -248,13 +290,13 @@ export default function Home() {
             <Reveal>
               <div className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-sun-light px-4 py-1.5 w-fit mx-auto">
                 <Sparkle size={12} weight="fill" className="text-forest" aria-hidden="true" />
-                <p className="font-mono text-xs font-black uppercase tracking-widest text-forest">Tools</p>
+                <p className="font-mono text-xs font-black uppercase tracking-widest text-forest">{t.tools.kicker}</p>
               </div>
               <h2 className="mt-4 text-2xl font-black sm:text-3xl md:text-4xl">
-                Platform yang <span className="text-sun">sering saya pakai</span>
+                {t.tools.titleStart} <span className="text-sun">{t.tools.titleHighlight}</span>
               </h2>
-              <p className="mt-3 text-sm text-zinc-500 sm:hidden">Tap logo untuk lihat warna aslinya.</p>
-              <p className="mt-3 text-sm text-zinc-500 hidden sm:block">Hover untuk lihat warna aslinya.</p>
+              <p className="mt-3 text-sm text-zinc-500 sm:hidden">{t.tools.hintMobile}</p>
+              <p className="mt-3 text-sm text-zinc-500 hidden sm:block">{t.tools.hintDesktop}</p>
             </Reveal>
             <ToolsGrid />
           </div>
@@ -263,7 +305,7 @@ export default function Home() {
         {/* ── Portfolio ────────────────────────────────────────────────────── */}
         <section id="portofolio" className="bg-zinc-50/80 px-4 py-16 md:py-24">
           <div className="mx-auto max-w-[1180px]">
-            <SectionTitle kicker="Portofolio" title={<>Hasil kerja yang <span className="text-sun">bisa dilihat</span></>} />
+            <SectionTitle kicker={t.portfolio.kicker} title={<>{t.portfolio.titleStart} <span className="text-sun">{t.portfolio.titleHighlight}</span></>} />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {projects.map((project, i) => (
                 <Reveal key={project.slug} delay={i * 0.05}>
@@ -303,14 +345,14 @@ export default function Home() {
             <Reveal className="mb-10">
               <div className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-sun-light px-4 py-1.5 w-fit">
                 <Sparkle size={12} weight="fill" className="text-forest" aria-hidden="true" />
-                <p className="font-mono text-xs font-black uppercase tracking-widest text-forest">Creative Work</p>
+                <p className="font-mono text-xs font-black uppercase tracking-widest text-forest">{t.creative.kicker}</p>
               </div>
               <h2 className="mt-4 text-2xl font-black leading-tight text-zinc-950 sm:text-3xl md:text-4xl">
-                Di luar IT, saya juga <span className="text-sun">berkreasi</span>
+                {t.creative.titleStart} <span className="text-sun">{t.creative.titleHighlight}</span>
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-500">
-                Event organizer, desain grafis, fotografi, dan videografi — sisi kreatif yang melengkapi kemampuan teknis.
-                <span className="ml-1 text-zinc-400">* Identitas klien disamarkan untuk menjaga kerahasiaan.</span>
+                {t.creative.subtitle}
+                <span className="ml-1 text-zinc-400">{t.creative.footnote}</span>
               </p>
             </Reveal>
 
@@ -363,10 +405,10 @@ export default function Home() {
             <Reveal className="text-center">
               <div className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-sun-light px-4 py-1.5 w-fit mx-auto">
                 <Sparkle size={12} weight="fill" className="text-forest" aria-hidden="true" />
-                <p className="font-mono text-xs font-black uppercase tracking-widest text-forest">Pengalaman</p>
+                <p className="font-mono text-xs font-black uppercase tracking-widest text-forest">{t.experience.kicker}</p>
               </div>
               <h2 className="mt-4 text-2xl font-black sm:text-3xl md:text-4xl">
-                Perjalanan <span className="text-sun">10+ tahun</span> di dunia IT
+                {locale === "en" ? <>10+ years <span className="text-sun">journey</span> in IT</> : <>Perjalanan <span className="text-sun">10+ tahun</span> di dunia IT</>}
               </h2>
             </Reveal>
             <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -376,9 +418,9 @@ export default function Home() {
                     <div className="grid size-11 place-items-center rounded-xl bg-sun text-forest">
                       <GraduationCap size={20} weight="duotone" />
                     </div>
-                    <p className="mt-4 text-xs font-black uppercase tracking-wider text-forest">{item.period}</p>
-                    <h3 className="mt-1.5 text-sm font-black text-zinc-950">{item.role}</h3>
-                    <p className="mt-2 text-xs leading-6 text-zinc-600">{item.desc}</p>
+                    <p className="mt-4 text-xs font-black uppercase tracking-wider text-forest">{locale === "en" ? item.periodEn : item.period}</p>
+                    <h3 className="mt-1.5 text-sm font-black text-zinc-950">{locale === "en" ? item.roleEn : item.role}</h3>
+                    <p className="mt-2 text-xs leading-6 text-zinc-600">{locale === "en" ? item.descEn : item.desc}</p>
                   </div>
                 </Reveal>
               ))}
@@ -393,16 +435,16 @@ export default function Home() {
               <Reveal>
                 <div className="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-sun-light px-4 py-1.5 w-fit">
                   <Sparkle size={12} weight="fill" className="text-forest" aria-hidden="true" />
-                  <p className="font-mono text-xs font-black uppercase tracking-widest text-forest">Kontak</p>
+                  <p className="font-mono text-xs font-black uppercase tracking-widest text-forest">{t.contact.kicker}</p>
                 </div>
                 <h2 className="mt-4 text-2xl font-black leading-tight sm:text-3xl md:text-4xl">
-                  Ada peluang atau project? <span className="text-sun">Ayo ngobrol.</span>
+                  {t.contact.titleStart} <span className="text-sun">{t.contact.titleHighlight}</span>
                 </h2>
                 <p className="mt-4 text-sm leading-7 text-zinc-600">
-                  Terbuka untuk peluang kerja baru, kolaborasi, atau diskusi teknis. Respons biasanya dalam 24 jam.
+                  {t.contact.subtitle}
                 </p>
                 <div className="mt-6 grid gap-3">
-                  <a className="flex items-center gap-3 font-bold text-zinc-900 hover:text-forest transition-colors" href="tel:+628511045536">
+                  <a className="flex items-center gap-3 font-bold text-zinc-900 hover:text-forest transition-colors" href="tel:+6285111045536">
                     <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sun text-forest">
                       <CheckCircle size={20} weight="fill" />
                     </span>
@@ -420,13 +462,13 @@ export default function Home() {
                     </span>
                     <span className="text-sm">linkedin.com/in/aryandisulaksana</span>
                   </a>
-                  <a className="flex items-center gap-3 font-bold text-zinc-900 hover:text-[#25D366] transition-colors" href="https://wa.me/628511045536?text=Halo%20Aryandi%2C%20saya%20tertarik%20untuk%20berdiskusi%20lebih%20lanjut." target="_blank" rel="noopener noreferrer">
+                  <a className="flex items-center gap-3 font-bold text-zinc-900 hover:text-[#25D366] transition-colors" href={`https://wa.me/6285111045536?text=${encodeURIComponent(t.whatsapp.message)}`} target="_blank" rel="noopener noreferrer">
                     <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#25D366]/15 text-[#25D366]">
                       <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
                         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                       </svg>
                     </span>
-                    <span className="text-sm">Chat WhatsApp</span>
+                    <span className="text-sm">{t.contact.chatWhatsapp}</span>
                   </a>
                 </div>
               </Reveal>
@@ -473,16 +515,16 @@ export default function Home() {
                 <p className="font-black text-sun text-sm">Kontak</p>
                 <div className="mt-3 grid gap-2 text-sm text-zinc-50/65">
                   <a href="mailto:aryandi.sulaksana@gmail.com" className="hover:text-sun transition-colors break-all">aryandi.sulaksana@gmail.com</a>
-                  <a href="tel:+628511045536" className="hover:text-sun transition-colors">+62 851-1104-5536</a>
+                  <a href="tel:+6285111045536" className="hover:text-sun transition-colors">+62 851-1104-5536</a>
                   <a href="https://linkedin.com/in/aryandisulaksana" target="_blank" rel="noopener noreferrer" className="hover:text-sun transition-colors">LinkedIn</a>
-                  <a href="https://wa.me/628511045536" target="_blank" rel="noopener noreferrer" className="hover:text-[#25D366] transition-colors">WhatsApp</a>
+                  <a href="https://wa.me/6285111045536" target="_blank" rel="noopener noreferrer" className="hover:text-[#25D366] transition-colors">WhatsApp</a>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="border-t border-zinc-50/10 py-4 text-center text-xs text-zinc-50/45 px-4">
-            © 2026 Aryandi Sulaksana — IT Specialist Portfolio. All rights reserved.
+            {t.footer.copyright}
           </div>
         </footer>
       </main>

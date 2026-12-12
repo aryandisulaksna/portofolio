@@ -2,8 +2,12 @@
 
 import { useState } from "react";
 import { ArrowRight, CheckCircle, WarningCircle } from "@phosphor-icons/react";
+import { useLanguage } from "../context/LanguageContext";
+import { getT } from "../data/translations";
 
 export default function ContactForm() {
+  const { locale } = useLanguage();
+  const t = getT(locale);
   const [form, setForm] = useState({ name: "", email: "", kebutuhan: "Peluang kerja", message: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errMsg, setErrMsg] = useState("");
@@ -26,7 +30,7 @@ export default function ContactForm() {
       const data = await res.json();
 
       if (!res.ok) {
-        setErrMsg(data.error || "Terjadi kesalahan.");
+        setErrMsg(data.error || t.contact.form.error);
         setStatus("error");
         return;
       }
@@ -34,7 +38,7 @@ export default function ContactForm() {
       setStatus("success");
       setForm({ name: "", email: "", kebutuhan: "Peluang kerja", message: "" });
     } catch {
-      setErrMsg("Gagal mengirim. Coba lagi.");
+      setErrMsg(t.contact.form.error);
       setStatus("error");
     }
   };
@@ -45,38 +49,38 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="grid gap-4 rounded-2xl border border-zinc-950/6 bg-white p-5 shadow-sm">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-bold text-zinc-700">
-          Nama
+          {t.contact.form.nameLabel}
           <input name="name" value={form.name} onChange={handleChange} required
-            className={inputClass} placeholder="Nama kamu" />
+            className={inputClass} placeholder={t.contact.form.namePlaceholder} />
         </label>
         <label className="grid gap-1.5 text-sm font-bold text-zinc-700">
-          Email
+          {t.contact.form.emailLabel}
           <input name="email" value={form.email} onChange={handleChange} required type="email"
-            className={inputClass} placeholder="email@domain.com" />
+            className={inputClass} placeholder={t.contact.form.emailPlaceholder} />
         </label>
       </div>
 
       <label className="grid gap-1.5 text-sm font-bold text-zinc-700">
-        Kebutuhan
+        {locale === "en" ? "Topic" : "Kebutuhan"}
         <select name="kebutuhan" value={form.kebutuhan} onChange={handleChange} className={inputClass}>
-          <option>Peluang kerja</option>
-          <option>Freelance / project</option>
-          <option>Kolaborasi</option>
-          <option>Diskusi teknis</option>
-          <option>Lainnya</option>
+          <option value="Peluang kerja">{locale === "en" ? "Job opportunity" : "Peluang kerja"}</option>
+          <option value="Freelance / project">{locale === "en" ? "Freelance / project" : "Freelance / project"}</option>
+          <option value="Kolaborasi">{locale === "en" ? "Collaboration" : "Kolaborasi"}</option>
+          <option value="Diskusi teknis">{locale === "en" ? "Technical discussion" : "Diskusi teknis"}</option>
+          <option value="Lainnya">{locale === "en" ? "Other" : "Lainnya"}</option>
         </select>
       </label>
 
       <label className="grid gap-1.5 text-sm font-bold text-zinc-700">
-        Pesan
+        {t.contact.form.messageLabel}
         <textarea name="message" value={form.message} onChange={handleChange} required
-          className={`${inputClass} min-h-28 py-3`} placeholder="Ceritakan kebutuhanmu..." />
+          className={`${inputClass} min-h-28 py-3`} placeholder={t.contact.form.messagePlaceholder} />
       </label>
 
       {status === "success" && (
         <div className="flex items-center gap-2 rounded-xl bg-green-50 px-4 py-3 text-sm font-bold text-green-700">
           <CheckCircle size={18} weight="fill" />
-          Pesan terkirim! Saya akan balas secepatnya.
+          {t.contact.form.success}
         </div>
       )}
       {status === "error" && (
@@ -97,10 +101,10 @@ export default function ContactForm() {
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
             </svg>
-            Mengirim...
+            {t.contact.form.sending}
           </>
         ) : (
-          <>Kirim pesan <ArrowRight size={16} weight="bold" /></>
+          <>{t.contact.form.submit} <ArrowRight size={16} weight="bold" /></>
         )}
       </button>
     </form>
