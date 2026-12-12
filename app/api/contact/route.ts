@@ -2,13 +2,77 @@ import { Resend } from 'resend'
 import { NextResponse } from 'next/server'
 import AutoReplyTemplate from '../../../emails/AutoReplyTemplate'
 
+const RATE_WINDOW_MS = 60 * 60 * 1000;
+const RATE_MAX = 5;
+const ipHits = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const hits = (ipHits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (hits.length >= RATE_MAX) {
+    ipHits.set(ip, hits);
+    return true;
+  }
+  hits.push(now);
+  ipHits.set(ip, hits);
+  return false;
+}
+
+function stripHtml(input: string): string {
+  return input.replace(/<[^>]*>?/gm, "").trim();
+}
+
 export async function POST(req: Request) {
-  const resend = new Resend(process.env.RESEND_API_KEY)
-  const { name, email, kebutuhan, message } = await req.json()
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (isRateLimited(ip)) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again later." },
+      { status: 429 }
+    );
+  }
+
+  const body = await req.json();
+  const name = stripHtml(String(body.name ?? ""));
+  const email = stripHtml(String(body.email ?? ""));
+  const kebutuhan = stripHtml(String(body.kebutuhan ?? "General"));
+  const message = stripHtml(String(body.message ?? ""));
+  const website = String(body.website ?? "");
+  const turnstileToken = String(body.turnstileToken ?? "");
 
   if (!name || !email || !message) {
-    return NextResponse.json({ error: 'Field tidak lengkap' }, { status: 400 })
+    return NextResponse.json({ error: "All required fields must be filled." }, { status: 400 });
   }
+  if (name.length > 80 || email.length > 120 || message.length > 2000) {
+    return NextResponse.json({ error: "Input exceeds maximum allowed length." }, { status: 400 });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ error: "Invalid email format." }, { status: 400 });
+  }
+
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  if (turnstileSecret) {
+    if (!turnstileToken) {
+      return NextResponse.json({ error: "Verification required." }, { status: 400 });
+    }
+    const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        secret: turnstileSecret,
+        response: turnstileToken,
+        remoteip: ip,
+      }),
+    });
+    const verifyData = (await verifyRes.json()) as { success?: boolean };
+    if (!verifyData.success) {
+      return NextResponse.json({ error: "Verification failed." }, { status: 400 });
+    }
+  } else if (website) {
+    // Honeypot triggered: pretend success without sending email
+    return NextResponse.json({ ok: true });
+  }
+
+  const resend = new Resend(process.env.RESEND_API_KEY);
 
   try {
     // 1. Notif ke Aryandi

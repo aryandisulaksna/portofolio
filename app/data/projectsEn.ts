@@ -28,6 +28,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
       "HRIS that evolved from a digital payslip portal; payroll, attendance, leave, overtime, reports, audit trail, PWA.",
     description:
       "HRIS that evolved from a digital payslip portal; covers payroll, attendance, leave, overtime, reports, audit trail, and PWA for 150 active employees.",
+    problem: "Payslips and employee data were handled on paper and Excel.",
     solution:
       "Web and PWA-based HRIS portal for payroll, attendance, leave, overtime, reports, and audit trail.",
     myRole: SHARED_ROLE_EN,
@@ -47,6 +48,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
       "Covers 4 apps: NG Checker (assembly), Incoming QC, GP12 QC and Customer Standby Check.",
     description:
       "Covers 4 quality control apps: NG Checker (assembly), Incoming QC, GP12 QC, and Customer Standby Check. NG Checker has 10 users, from line leaders and admins to production coordinators and the operations manager.",
+    problem: "This process was handled on paper, Excel and manual routines.",
     solution:
       "Four digital quality inspection modules with RBAC from line level up to management.",
     myRole: SHARED_ROLE_EN,
@@ -65,6 +67,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
       "Prints finished-goods barcode labels configured to each customer's requirements.",
     description:
       "Desktop app that prints finished-goods barcode labels configured to each customer's requirements using Zebra printers.",
+    problem: "This process was handled on paper, Excel and manual routines.",
     solution:
       "Python desktop app to generate and print Data Matrix labels directly to Zebra printers.",
     myRole: SHARED_ROLE_EN,
@@ -81,6 +84,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
     summary: "Digital guest registration desktop app with camera and barcode.",
     description:
       "Desktop app for digital guest registration, replacing manual guestbooks with camera capture and barcode scan.",
+    problem: "This process was handled on paper, Excel and manual routines.",
     solution: "Digital guest registration with camera capture and barcode check-in.",
     myRole: SHARED_ROLE_EN,
     result: SHARED_RESULT_EN,
@@ -98,7 +102,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
       "Pulls real-time data from the attendance machines and reports directly to HQ.",
     description:
       "Attendance management app that pulls real-time data from the attendance machines and reports directly to HQ.",
-    problem: "The recap took several days and shifts were scheduled manually.",
+    problem: "The attendance recap took several days and shifts were scheduled manually.",
     solution: "Real-time data pull from attendance machines with direct reporting to HQ.",
     myRole: SHARED_ROLE_EN,
     result: "The recap now finishes in under one hour.",
@@ -113,6 +117,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
     outcome: "Internal IT operations app hosted on its own domain.",
     summary: "Internal IT operations app hosted in the cloud on its own domain.",
     description: "Internal IT operations app supporting daily IT operations management.",
+    problem: "This process was handled on paper, Excel and manual routines.",
     solution: "Cloud-hosted web application for internal IT operations.",
     myRole: SHARED_ROLE_EN,
     result: SHARED_RESULT_EN,
@@ -126,6 +131,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
     outcome: "Manages internal company events.",
     summary: "Manages internal company events.",
     description: "On-premise internal web application for managing internal company events.",
+    problem: "This process was handled on paper, Excel and manual routines.",
     solution: "Centralized platform for managing internal company events.",
     myRole: SHARED_ROLE_EN,
     result: SHARED_RESULT_EN,

@@ -45,6 +45,7 @@ export const projects: Project[] = [
       "HRIS yang berevolusi dari portal slip gaji digital; payroll, absensi, cuti, lembur, laporan, audit trail, dan PWA.",
     description:
       "HRIS yang berevolusi dari portal slip gaji digital; mencakup payroll, absensi, cuti, lembur, laporan, audit trail, dan PWA untuk 150 karyawan aktif.",
+    problem: "Slip gaji dan data karyawan dikelola lewat kertas dan Excel.",
     solution:
       "Portal HRIS berbasis web & PWA untuk payroll, absensi, cuti, lembur, laporan, dan audit trail.",
     myRole: SHARED_ROLE_ID,
@@ -78,6 +79,7 @@ export const projects: Project[] = [
       "Mencakup 4 aplikasi: NG Checker (assembly), Incoming QC, GP12 QC, dan Customer Standby Check.",
     description:
       "Mencakup 4 aplikasi quality control: NG Checker (assembly), Incoming QC, GP12 QC, dan Customer Standby Check. NG Checker digunakan oleh 10 user dari line leader dan admin hingga koordinator produksi dan operations manager.",
+    problem: "Proses ini sebelumnya dikelola lewat kertas, Excel, dan cara manual.",
     solution:
       "Empat modul inspeksi kualitas digital dengan RBAC dari level line hingga manajemen.",
     myRole: SHARED_ROLE_ID,
@@ -110,6 +112,7 @@ export const projects: Project[] = [
       "Mencetak label barcode finished-goods yang dikonfigurasi sesuai kebutuhan masing-masing customer.",
     description:
       "Aplikasi desktop untuk mencetak label barcode finished-goods yang dikonfigurasi sesuai kebutuhan masing-masing customer menggunakan printer Zebra.",
+    problem: "Proses ini sebelumnya dikelola lewat kertas, Excel, dan cara manual.",
     solution:
       "Aplikasi desktop Python untuk generate dan print label Data Matrix langsung ke printer Zebra.",
     myRole: SHARED_ROLE_ID,
@@ -140,6 +143,7 @@ export const projects: Project[] = [
     summary: "Registrasi tamu digital berbasis desktop dengan kamera dan barcode.",
     description:
       "Aplikasi desktop untuk registrasi tamu digital menggantikan buku tamu manual dengan foto kamera dan scan barcode.",
+    problem: "Proses ini sebelumnya dikelola lewat kertas, Excel, dan cara manual.",
     solution: "Registrasi tamu digital dengan tangkapan kamera dan check-in barcode.",
     myRole: SHARED_ROLE_ID,
     result: SHARED_RESULT_ID,
@@ -171,7 +175,7 @@ export const projects: Project[] = [
       "Menarik data real-time dari mesin absensi dan melaporkannya langsung ke HQ.",
     description:
       "Aplikasi manajemen absensi yang menarik data real-time dari mesin absensi dan melaporkannya langsung ke HQ.",
-    problem: "Rekap absensi sebelumnya memakan waktu beberapa hari dan jadwal shift diatur manual.",
+    problem: "Rekap absensi memakan waktu beberapa hari dan jadwal shift dibuat manual.",
     solution: "Penarikan data real-time dari mesin absensi dengan pelaporan langsung ke HQ.",
     myRole: SHARED_ROLE_ID,
     result: "Rekap kini selesai dalam waktu kurang dari satu jam.",
@@ -200,6 +204,7 @@ export const projects: Project[] = [
     thumbnail: "/illustrations/it-operation/01-ops-dashboard.svg",
     summary: "Aplikasi operasional IT internal yang di-hosting di cloud pada domain tersendiri.",
     description: "Aplikasi operasional IT internal untuk mendukung pengelolaan aktivitas IT sehari-hari.",
+    problem: "Proses ini sebelumnya dikelola lewat kertas, Excel, dan cara manual.",
     solution: "Sistem operasional IT internal berbasis web yang di-hosting di cloud.",
     myRole: SHARED_ROLE_ID,
     result: SHARED_RESULT_ID,
@@ -227,6 +232,7 @@ export const projects: Project[] = [
     thumbnail: "/illustrations/internal-events/01-event-overview.svg",
     summary: "Aplikasi untuk mengelola acara internal perusahaan.",
     description: "Aplikasi internal on-premise untuk mengelola kegiatan dan acara internal perusahaan.",
+    problem: "Proses ini sebelumnya dikelola lewat kertas, Excel, dan cara manual.",
     solution: "Platform terpusat untuk mengelola acara internal perusahaan.",
     myRole: SHARED_ROLE_ID,
     result: SHARED_RESULT_ID,

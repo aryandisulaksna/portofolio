@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ArrowRight, CheckCircle, WarningCircle } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
 import { getT } from "../data/translations";
@@ -8,9 +8,36 @@ import { getT } from "../data/translations";
 export default function ContactForm() {
   const { locale } = useLanguage();
   const t = getT(locale);
-  const [form, setForm] = useState({ name: "", email: "", kebutuhan: "Peluang kerja", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", kebutuhan: "Peluang kerja", message: "", website: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errMsg, setErrMsg] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const turnstileRef = useRef<HTMLDivElement>(null);
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+  useEffect(() => {
+    if (!siteKey || typeof window === "undefined") return;
+    const renderWidget = () => {
+      const w = window as unknown as { turnstile?: { render: (el: HTMLElement, opts: Record<string, unknown>) => void } };
+      if (w.turnstile && turnstileRef.current && turnstileRef.current.childElementCount === 0) {
+        w.turnstile.render(turnstileRef.current, {
+          sitekey: siteKey,
+          callback: (token: string) => setTurnstileToken(token),
+        });
+      }
+    };
+    if (!document.getElementById("cf-turnstile-script")) {
+      const script = document.createElement("script");
+      script.id = "cf-turnstile-script";
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      script.onload = renderWidget;
+      document.head.appendChild(script);
+    } else {
+      renderWidget();
+    }
+  }, [siteKey]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -25,7 +52,14 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: form.name, email: form.email, kebutuhan: form.kebutuhan, message: form.message }),
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          kebutuhan: form.kebutuhan,
+          message: form.message,
+          website: form.website,
+          turnstileToken,
+        }),
       });
       const data = await res.json();
 
@@ -36,7 +70,7 @@ export default function ContactForm() {
       }
 
       setStatus("success");
-      setForm({ name: "", email: "", kebutuhan: "Peluang kerja", message: "" });
+      setForm({ name: "", email: "", kebutuhan: "Peluang kerja", message: "", website: "" });
     } catch {
       setErrMsg(t.contact.form.error);
       setStatus("error");
@@ -73,9 +107,24 @@ export default function ContactForm() {
 
       <label className="grid gap-1.5 text-sm font-bold text-zinc-700">
         {t.contact.form.messageLabel}
-        <textarea name="message" value={form.message} onChange={handleChange} required
+        <textarea name="message" value={form.message} onChange={handleChange} required maxLength={2000}
           className={`${inputClass} min-h-28 py-3`} placeholder={t.contact.form.messagePlaceholder} />
       </label>
+
+      {siteKey ? (
+        <div ref={turnstileRef} className="min-h-[65px]" />
+      ) : (
+        <input
+          type="text"
+          name="website"
+          value={form.website}
+          onChange={handleChange}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
+      )}
 
       {status === "success" && (
         <div className="flex items-center gap-2 rounded-xl bg-green-50 px-4 py-3 text-sm font-bold text-green-700">

@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import {
@@ -13,6 +14,9 @@ import CardCarousel from "./components/CardCarousel";
 import WhatsAppButton from "./components/WhatsAppButton";
 import ContactForm from "./components/ContactForm";
 import TechStackRow from "./components/TechStackRow";
+
+const NetworkDiagram = dynamic(() => import("./components/NetworkDiagram"));
+const PlatformDiagram = dynamic(() => import("./components/PlatformDiagram"));
 import LanguageToggle from "./components/LanguageToggle";
 import { useLanguage } from "./context/LanguageContext";
 import { getT } from "./data/translations";
@@ -485,6 +489,20 @@ export default function Home() {
                   </div>
                 </Reveal>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── How It Works ─────────────────────────────────────────────────── */}
+        <section className="px-4 py-12 md:py-16">
+          <div className="mx-auto max-w-[1180px]">
+            <SectionTitle
+              kicker={locale === "en" ? "How it works" : "Cara kerja"}
+              title={locale === "en" ? <>Network &amp; <span className="text-sun">platform</span> architecture</> : <>Arsitektur <span className="text-sun">jaringan &amp; platform</span></>}
+            />
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <NetworkDiagram />
+              <PlatformDiagram />
             </div>
           </div>
         </section>

@@ -17,13 +17,27 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aryandi Sulaksana — IT Engineer",
+  metadataBase: new URL("https://aryandisulaksana.my.id"),
+  title: "Aryandi Sulaksana | IT Engineer",
   description:
-    "Portfolio of Aryandi Sulaksana, IT Engineer with 12 years in IT. Network infrastructure, Windows Server, VMware vSphere, CCTV, IP-PABX, and internal production applications.",
+    "IT Engineer with 12 years in infrastructure and manufacturing digitalization. 10 production apps, 2 plants built from scratch, VPN replaced by private fiber optic.",
+  alternates: {
+    canonical: "https://aryandisulaksana.my.id",
+  },
   openGraph: {
-    title: "Aryandi Sulaksana — IT Engineer",
-    description: "IT Engineer at an automotive manufacturer. Network · VMware · CCTV · IP-PABX · Internal Apps.",
+    title: "Aryandi Sulaksana | IT Engineer",
+    description:
+      "IT Engineer with 12 years in infrastructure and manufacturing digitalization. 10 production apps, 2 plants built from scratch, VPN replaced by private fiber optic.",
     type: "website",
+    locale: "en_US",
+    alternateLocale: ["id_ID"],
+    url: "https://aryandisulaksana.my.id",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aryandi Sulaksana | IT Engineer",
+    description:
+      "IT Engineer with 12 years in infrastructure and manufacturing digitalization. 10 production apps, 2 plants built from scratch, VPN replaced by private fiber optic.",
   },
   icons: {
     icon: "/logo.png",
@@ -36,9 +50,23 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Aryandi Sulaksana",
+    jobTitle: "IT Engineer",
+    url: "https://aryandisulaksana.my.id",
+    sameAs: ["https://linkedin.com/in/aryandisulaksana"],
+    knowsAbout: ["MikroTik", "VMware vSphere", "Windows Server", "Next.js", "Python"],
+  };
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${jakartaSans.variable} ${geistMono.variable} antialiased overflow-x-hidden`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

@@ -15,10 +15,14 @@ export default function ProjectDetailClient({
   project,
   prev,
   next,
+  demoVideoUrl,
+  demoPosterUrl,
 }: {
   project: Project;
   prev: Project | null;
   next: Project | null;
+  demoVideoUrl?: string;
+  demoPosterUrl?: string;
 }) {
   const { locale } = useLanguage();
   const t = getT(locale);
@@ -72,22 +76,14 @@ export default function ProjectDetailClient({
       </div>
 
       {/* Tags & Metric */}
-      {(item.tags.length > 0 || item.metric) && (
-        <div className="mt-6 flex flex-wrap gap-2">
+      {(item.tags.length > 0 || item.metric || item.hosting) && (
+        <div className="mt-6 flex flex-wrap items-center gap-2">
           {item.metric && (
-            <span className="inline-flex items-center rounded-full bg-forest/10 px-3 py-1.5 text-xs font-black text-forest">
+            <span className="inline-flex h-6 items-center rounded-full bg-forest/10 px-3 text-xs font-black text-forest">
               {item.metric}
             </span>
           )}
-          {item.tags.map((tag) => (
-            <span
-              key={tag}
-              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-950/8 px-3 py-1.5 text-xs font-bold text-zinc-600"
-            >
-              <Tag size={11} weight="bold" />
-              {tag}
-            </span>
-          ))}
+          <TechStackRow tags={item.tags} hosting={item.hosting} />
         </div>
       )}
 
@@ -114,22 +110,39 @@ export default function ProjectDetailClient({
           <p className="mt-1 text-sm leading-6 text-zinc-700">{item.myRole}</p>
         </div>
         {item.result && (
-          <div>
+          <div className="sm:col-span-2">
             <p className="text-xs font-black uppercase tracking-wider text-forest">
               {locale === "en" ? "Result" : "Hasil"}
             </p>
             <p className="mt-1 text-sm leading-6 text-zinc-700">{item.result}</p>
           </div>
         )}
-        {(item.tags.length > 0 || item.hosting) && (
-          <div>
-            <p className="mb-1.5 text-xs font-black uppercase tracking-wider text-forest">
-              {locale === "en" ? "Stack and hosting" : "Stack dan hosting"}
-            </p>
-            <TechStackRow tags={item.tags} hosting={item.hosting} />
-          </div>
-        )}
       </div>
+
+      {/* Optional Demo Video (rendered only if /public/demos/<slug>.mp4 exists) */}
+      {demoVideoUrl && (
+        <div className="mt-10">
+          <h2 className="mb-3 text-xl font-black text-zinc-950">
+            {locale === "en" ? "Demo (dummy data)" : "Demo (data contoh)"}
+          </h2>
+          <div className="overflow-hidden rounded-2xl border border-zinc-950/6 bg-zinc-950 shadow-sm">
+            <video
+              src={demoVideoUrl}
+              poster={demoPosterUrl}
+              muted
+              controls
+              playsInline
+              preload="none"
+              className="w-full"
+            />
+          </div>
+          <p className="mt-2 text-center text-xs text-zinc-400">
+            {locale === "en"
+              ? "Recorded with dummy data. No real company data."
+              : "Direkam dengan data contoh. Bukan data perusahaan."}
+          </p>
+        </div>
+      )}
 
       {/* Thumbnail */}
       <div className="mt-10">
@@ -179,20 +192,6 @@ export default function ProjectDetailClient({
               ? "Illustrative mockup. No real data shown."
               : "Mockup ilustrasi. Tidak menampilkan data asli."}
           </p>
-        </div>
-      )}
-
-      {/* Live URL */}
-      {item.liveUrl && (
-        <div className="mt-10">
-          <a
-            href={item.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-forest px-6 py-3 font-black text-zinc-50 transition-all hover:bg-zinc-900"
-          >
-            {t.detail.liveDemo} <ArrowUpRight size={18} weight="bold" />
-          </a>
         </div>
       )}
 

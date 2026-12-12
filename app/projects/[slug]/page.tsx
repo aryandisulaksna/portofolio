@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { notFound } from "next/navigation";
 import { projects } from "../../data/projects";
 import ProjectDetailClient from "../../components/ProjectDetailClient";
@@ -34,5 +36,18 @@ export default async function ProjectPage({
   const prev = projects[idx - 1] ?? null;
   const next = projects[idx + 1] ?? null;
 
-  return <ProjectDetailClient project={project} prev={prev} next={next} />;
+  const mp4Path = path.join(process.cwd(), "public", "demos", `${slug}.mp4`);
+  const jpgPath = path.join(process.cwd(), "public", "demos", `${slug}.jpg`);
+  const demoVideoUrl = fs.existsSync(mp4Path) ? `/demos/${slug}.mp4` : undefined;
+  const demoPosterUrl = fs.existsSync(jpgPath) ? `/demos/${slug}.jpg` : undefined;
+
+  return (
+    <ProjectDetailClient
+      project={project}
+      prev={prev}
+      next={next}
+      demoVideoUrl={demoVideoUrl}
+      demoPosterUrl={demoPosterUrl}
+    />
+  );
 }
