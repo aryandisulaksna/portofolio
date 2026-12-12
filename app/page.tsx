@@ -110,7 +110,7 @@ export default function Home() {
 
             <div className="hidden items-center gap-0.5 md:flex">
               {t.nav.map((item) => (
-                <a key={item.id} className="rounded-xl px-4 py-2 text-sm font-semibold text-zinc-600 transition-all hover:bg-zinc-950/6 hover:text-zinc-950" href={`#${item.id}`}>
+                <a key={item.id} className="rounded-xl px-4 py-2 text-sm font-bold text-zinc-900 drop-shadow-[0_1px_6px_rgba(255,255,255,0.9)] transition-all hover:bg-white/60 hover:text-zinc-950" href={`#${item.id}`}>
                   {item.label}
                 </a>
               ))}
