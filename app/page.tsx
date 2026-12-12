@@ -12,6 +12,7 @@ import ToolsGrid from "./components/ToolCard";
 import CardCarousel from "./components/CardCarousel";
 import WhatsAppButton from "./components/WhatsAppButton";
 import ContactForm from "./components/ContactForm";
+import TechStackRow from "./components/TechStackRow";
 import LanguageToggle from "./components/LanguageToggle";
 import { useLanguage } from "./context/LanguageContext";
 import { getT } from "./data/translations";
@@ -546,13 +547,6 @@ export default function Home() {
                           </span>
                         )}
                       </div>
-                      {project.tags.length > 0 && (
-                        <div className="mt-2 flex flex-wrap gap-1.5">
-                          {project.tags.slice(0, 3).map((tag) => (
-                            <span key={tag} className="rounded-full bg-sun-light px-2.5 py-0.5 text-[10px] font-black text-forest">{tag}</span>
-                          ))}
-                        </div>
-                      )}
                       <div className="mt-3 flex items-end justify-between gap-2">
                         <div>
                           <h3 className="text-sm font-black leading-tight text-zinc-950">{project.title}</h3>
@@ -562,6 +556,9 @@ export default function Home() {
                           className="grid size-8 shrink-0 place-items-center rounded-lg bg-forest text-sun group-hover:bg-zinc-900 transition-colors">
                           <ArrowUpRight size={14} weight="bold" />
                         </MotionDiv>
+                      </div>
+                      <div className="mt-auto pt-3">
+                        <TechStackRow tags={project.tags} hosting={lp.hosting} reserveHeight />
                       </div>
                     </div>
                   </MotionA>

@@ -9,6 +9,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { getT } from "../data/translations";
 import ProjectCarousel from "./ProjectCarousel";
 import LanguageToggle from "./LanguageToggle";
+import TechStackRow from "./TechStackRow";
 
 export default function ProjectDetailClient({
   project,
@@ -122,14 +123,10 @@ export default function ProjectDetailClient({
         )}
         {(item.tags.length > 0 || item.hosting) && (
           <div>
-            <p className="text-xs font-black uppercase tracking-wider text-forest">
+            <p className="mb-1.5 text-xs font-black uppercase tracking-wider text-forest">
               {locale === "en" ? "Stack and hosting" : "Stack dan hosting"}
             </p>
-            <p className="mt-1 text-sm leading-6 text-zinc-700">
-              {[item.tags.length > 0 ? item.tags.join(", ") : null, item.hosting]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
+            <TechStackRow tags={item.tags} hosting={item.hosting} />
           </div>
         )}
       </div>

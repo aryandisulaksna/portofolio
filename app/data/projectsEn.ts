@@ -41,7 +41,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
   },
   "vertex-qc": {
     metric: "10 users (NG Checker)",
-    hosting: "Cloud, on its own domain",
+    hosting: "Cloud",
     outcome: "4 digital QC apps used from line level up to management.",
     summary:
       "Covers 4 apps: NG Checker (assembly), Incoming QC, GP12 QC and Customer Standby Check.",
@@ -109,7 +109,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
     ],
   },
   "it-operation": {
-    hosting: "Cloud, on its own domain",
+    hosting: "Cloud",
     outcome: "Internal IT operations app hosted on its own domain.",
     summary: "Internal IT operations app hosted in the cloud on its own domain.",
     description: "Internal IT operations app supporting daily IT operations management.",
@@ -122,7 +122,7 @@ export const projectsEn: Record<string, ProjectTranslation> = {
     ],
   },
   "internal-events": {
-    hosting: "On-premise",
+    hosting: "Cloud",
     outcome: "Manages internal company events.",
     summary: "Manages internal company events.",
     description: "On-premise internal web application for managing internal company events.",
